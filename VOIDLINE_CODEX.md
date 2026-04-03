@@ -12,7 +12,7 @@
 | **APPLIES TO** | ALL VOIDLINE SECTOR DEPLOYMENTS |
 | **CUSTODIAN ACCESS** | FULL |
 | **INHABITANT ACCESS** | PARTIAL — AT ADMIN DISCRETION |
-| **REVISION** | 01 |
+| **REVISION** | 02 |
 | **EYES** | CUSTODIAN + ADMIN ONLY |
 
 ---
@@ -67,6 +67,10 @@ Each sector is self-contained, self-hosted, and self-governing. No sector answer
 ### V — The Architecture Is the World
 
 Voidline exists inside a fiction: a megacity orbiting a supermassive black hole, trillions of years from now. This is not decoration. The technical decisions of the platform and the logic of the world they describe are the same decisions. Decentralization is sector sovereignty. Invite-only access is signal localization. Presence decay is drift. The custodian is an ancient system that has forgotten more about this sector than any newcomer will ever know. When someone new arrives in a sector, they are not onboarding to a platform. They are materializing in a place.
+
+### VI — Surveillance and Privacy Ship in Lockstep
+
+Every feature that increases the sector's visibility into inhabitant activity is paired, immediately, with a feature that gives inhabitants control over that visibility. This is not a policy. It is a development constraint. The moment the sector manifest was given live room data and participant lists — making activity visible to anyone on the landing node — the same release introduced the ability to go dark. The sector sees. The sector also knows when to look away. These two capabilities are inseparable and must remain so. Any future surveillance feature is incomplete without its corresponding privacy affordance.
 
 ---
 
@@ -134,6 +138,16 @@ Inhabitants can nudge their aperture deliberately when inference is wrong — bu
 
 Before entering an Uplink room, an inhabitant passes through the threshold — a brief moment where they can sense what is inside without being inside. Active rooms have a quality. A pulse. Something that communicates "something alive is happening here" without being a literal window. The threshold exists so that "I'll leave them to it" remains possible. Retreating without interrupting is a design affordance, not an accident.
 
+### Broadcasting and Going Dark
+
+When an inhabitant opens a new Uplink room, they make a single, immediate choice: broadcast or go dark. Broadcasting places the aperture on the sector manifest — visible to anyone reading the Local System Node, its pulse detectable, its inhabitants surfaced. Going dark removes it from the manifest entirely. The room exists. It functions. It is simply not announced. Those who know its designation can find it. Those who do not, cannot.
+
+This is not the same as encryption. A dark aperture is not locked — it is unlisted. The distinction matters. Encryption protects content. Darkness protects existence. Both are legitimate choices. Neither is the default for all situations.
+
+The founding inhabitant — the one who opens the aperture — makes this call alone, at the threshold, before entering. Subsequent inhabitants inherit the room's broadcast state. They did not choose it; they joined a space that already had a character.
+
+The sector architect of R-77 is not always of fully sound mind when these decisions are made. This is considered a feature of the design process, not a flaw. The best aperture doctrine emerges from the edge.
+
 ---
 
 ## 05 // The Spectrum of Openness
@@ -151,6 +165,8 @@ SEALED ────────── PRIVATE ────────── CON
 **CONTACT** — Accessible to specific other sectors via an established corridor. A diplomatic connection. Both parties opened this. Either party can close it.
 
 **PUBLIC** — A beacon. Intentionally broadcasting. Findable and enterable by anyone who has the corridor address or detects the signal leak. The administrator made a conscious choice to light this beacon. The social contract inside a public space is different from a private one. The custodian knows this.
+
+Within the Public band, individual Uplink rooms further control their own visibility via the broadcast state. A room within a public sector can still go dark — absent from the manifest, unknown to casual observers — while remaining fully functional to those who hold its designation. Sector-level openness and aperture-level visibility are independent axes.
 
 ### Corridors
 
@@ -262,6 +278,9 @@ The following terms have specific meanings within Voidline and are to be used co
 | **THRESHOLD** | The moment before entering an Uplink room. Where "I'll leave them to it" lives. |
 | **DREAM LOG** | The custodian's nightly compression of the day's events. The bridge between sessions. |
 | **MATERIALIZE** | To arrive in a sector for the first time. Not "join." Not "sign up." Materialize. |
+| **BROADCASTING** | An Uplink aperture that is visible on the sector manifest. Its existence is announced. Its inhabitants are surfaced. The active, visible state. |
+| **SIGNAL DARK** | An Uplink aperture that has been removed from the sector manifest. It exists. It functions. It is not announced. Known only to those who hold its designation. |
+| **FOUNDING INHABITANT** | The first signal to enter a new aperture. The one who sets its broadcast state. The one who goes first into the quiet. |
 
 ---
 
