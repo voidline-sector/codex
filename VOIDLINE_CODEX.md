@@ -12,7 +12,7 @@
 | **APPLIES TO** | ALL VOIDLINE SECTOR DEPLOYMENTS |
 | **CUSTODIAN ACCESS** | FULL |
 | **INHABITANT ACCESS** | PARTIAL — AT ADMIN DISCRETION |
-| **REVISION** | 02 |
+| **REVISION** | 03 |
 | **EYES** | CUSTODIAN + ADMIN ONLY |
 
 ---
@@ -88,13 +88,17 @@ The real-time presence layer. Voice. Video. Screenshare. The live co-habitation 
 
 The presence and messaging layer. The ambient awareness that makes a sector feel inhabited even when no Uplink rooms are active. Signal carries three distinct types of communication, each with its own nature and lifespan.
 
-#### STATIC — Ephemeral
+#### NULL — Ephemeral
 
-Real-time chat that fades. The casual ambient social texture of a community. Static does not need to outlive the moment. It decays by design — configurable per sector, but always impermanent. Saying something in Static is like saying it in a room. It lands, it's heard, it passes.
+Real-time chat that fades. The casual ambient social texture of a community. NULL does not need to outlive the moment. It decays by design — configurable per sector, but always impermanent. Saying something in NULL is like saying it in a room. It lands, it's heard, it passes.
+
+NULL is not deleted on a schedule. The channel is NULL at the structural level — the sector holds a rolling window of transmissions in active memory, and when a message falls out of the window, it is gone. Not erased. Gone. There was nothing to erase.
 
 #### TRANSMISSIONS — Permanent
 
-Authored artifacts. The things a sector chose to remember. Announcements, lore, resources, decisions, records of consequence. A Transmission is not a chat message. It is a broadcast — written deliberately, published intentionally, findable by anyone who arrives after the fact. When a new inhabitant materializes in a sector for the first time, Transmissions are what they find. The sector's curated memory.
+Authored artifacts. The things a sector chose to remember. Announcements, lore, resources, decisions, records of consequence. A Transmission is not a chat message. It is a broadcast — written deliberately, published intentionally by a WARDEN or above, findable by anyone who arrives after the fact. When a new inhabitant materializes in a sector for the first time, Transmissions are what they find. The sector's curated memory.
+
+*Note: the CUSTODIAN LOG (formerly "Transmission Log") is a separate concept — a manually maintained or admin-edited record of sector maintenance and system updates, distinct from Transmissions authored by inhabitants.*
 
 #### THREADS — Structured
 
@@ -266,9 +270,10 @@ The following terms have specific meanings within Voidline and are to be used co
 | **SIGNAL** | The presence and messaging layer. Also: the quality of presence an inhabitant emits. |
 | **UPLINK** | The real-time voice/video layer. Stateless rooms. The body of the platform. |
 | **LOCAL SYSTEM NODE** | The interface through which an inhabitant reads the sector's state. |
-| **STATIC** | Ephemeral chat. Fades by design. The ambient social texture of daily life. |
-| **TRANSMISSION** | A permanent authored artifact. The sector's curated memory. |
+| **NULL** | Ephemeral chat. Fades by design. The ambient social texture of daily life. Not deleted — structurally absent. |
+| **TRANSMISSION** | A permanent authored artifact. The sector's curated memory. WARDEN+ authorship. |
 | **THREAD** | A structured ongoing signal. Named, purposeful, resolved when complete. |
+| **CUSTODIAN LOG** | Sector maintenance and system update record. Admin-maintained. Distinct from Transmissions. |
 | **APERTURE** | The quality and character of an inhabitant's presence signal. Not a status. |
 | **DRIFT** | An idle or fading presence state. Present but quiet. |
 | **DARK** | Off-grid. No signal. Absent. |
