@@ -12,7 +12,7 @@
 | **APPLIES TO** | ALL VOIDLINE SECTOR DEPLOYMENTS |
 | **CUSTODIAN ACCESS** | FULL |
 | **INHABITANT ACCESS** | PARTIAL — AT ADMIN DISCRETION |
-| **REVISION** | 03 |
+| **REVISION** | 04 |
 | **EYES** | CUSTODIAN + ADMIN ONLY |
 
 ---
@@ -104,11 +104,15 @@ Authored artifacts. The things a sector chose to remember. Announcements, lore, 
 
 Named, navigable, alive until resolved. A Thread is not a chat log — it is a contained conversation with a purpose. Planning an event. Debating a decision. Building something together over time. Threads are tracked by the custodian. They can be active, dormant, or resolved. They do not accumulate forever.
 
+A Thread sealed to exactly two signals is a **direct thread** — what other platforms would call a DM. It is not a separate kind of thing. It is the narrowest Thread there is: private, two participants, no broadcast, no audience. The same machinery that carries a planning Thread carries a quiet word between two inhabitants. Privacy here is not a special mode; it is simply a Thread with the walls drawn close.
+
 Signal also maintains the aperture system — the presence layer that tells inhabitants what kind of life is happening in the sector without surveillance. See Section 04.
 
 ### LOCAL SYSTEM NODE — The Face
 
 The interface through which an inhabitant reads the sector's state. It surfaces Signal's awareness layer — aperture states, active Threads, recent Transmissions, the custodian's status — in the visual language of sector infrastructure. It does not explain itself. It is read, not navigated. The first thing a new arrival sees when they materialize.
+
+The Node is no longer only a window onto Signal — it is the surface Signal is spoken into. NULL, THREADS, and TRANSMISSIONS now live within the Node itself as switchable channels, addressed the way a console addresses its terminals. An inhabitant reading the sector's state and an inhabitant speaking into it occupy the same panel; reading and transmitting are not separate places. The custodian's own terminal sits alongside them, one channel among the rest. To speak in the sector is to speak through the Node.
 
 *The Node already exists. It is the oldest artifact in the R-77 stack. Everything built since is infrastructure that feeds it.*
 
@@ -242,7 +246,35 @@ Encryption is implemented using well-established, independently maintained crypt
 
 Federation — in the sense of an open protocol enabling automatic connection between arbitrary nodes — is not part of Voidline's architecture. Contact between sectors is a diplomatic act, not an infrastructure default. Voidline does not implement ActivityPub, Matrix federation, or any equivalent open-mesh protocol.
 
-Identity within a sector is local to that sector. An inhabitant of R-77 and an inhabitant of R-78 may be the same person, or different people. Neither sector knows. There is no cross-sector identity registry. There is no central authority that could be compelled to reveal the connection.
+### Identity Is a Key, Not an Account
+
+An inhabitant is not an account. There is no password the sector keeps on your behalf, no record it could be coerced into surrendering, no profile that belongs to anyone but you. Identity in Voidline is a key — a private artifact you hold, the Voidline Key — and the sector never sees it.
+
+What the sector holds is a fingerprint: a one-way hash of your key. From the fingerprint the sector can recognize your key when it sees it again, but it cannot reconstruct the key, cannot forge it, cannot become you. The asymmetry is the point. The inhabitant carries the secret; the sector keeps only the shape of it. A sector cannot leak what it was never given.
+
+To a fingerprint the sector binds two sector-local facts: a **role** — how far this presence is trusted — and a set of **capabilities** — the specific things it may do within these walls. Role and capability describe what you are *here*. They say nothing about who you are anywhere else. An ARCHITECT in one sector is an unknown signal in the next until that sector says otherwise.
+
+### Materializing — Registration Modes
+
+How a sector decides who may materialize is itself a position on the spectrum of openness, and each sector sets it for itself:
+
+**OPEN** — A signal that arrives may mint its own key and enter. The lowest threshold. Suited to a sector that wants to be found by those it points toward.
+
+**VERIFIED** — Arrival is permitted, but provisional. A new key materializes into a holding state until an administrator affirms it. The door is unlocked; someone still looks up when you walk through.
+
+**INVITE-ONLY** — No key materializes without one already inside vouching for it. The closest the threshold comes to the sector's sealed-by-default heart. You do not arrive here uninvited; you are brought.
+
+A sector can move between these the way it moves any space along the spectrum — deliberately, by an administrator's hand, never by accident.
+
+### Corridor Access — Arriving From Elsewhere
+
+An inhabitant who already holds a key in one sector may seek passage into another. They are not asked to surrender that key. They present only its fingerprint — proof that an identity exists, carried across the corridor without the secret that backs it. The sector receiving the request may recognize a fingerprint it already trusts, or it may hold the request in a waiting state for an administrator to consider.
+
+The choice is the arriving inhabitant's to make at the corridor's mouth: link an identity they already carry, or request a fresh one minted on the far side. Either way, the private key stays with its holder. Only the fingerprint travels, only with consent, and only as far as the inhabitant chooses to send it. Proof of the key itself is offered later, at the threshold, directly — never broadcast into a sector that has not yet earned trust.
+
+### Identity Is Local
+
+Identity within a sector is local to that sector. An inhabitant of R-77 and an inhabitant of R-78 may be the same person, or different people. Neither sector knows. There is no cross-sector identity registry. There is no central authority that could be compelled to reveal the connection. A fingerprint shared across a corridor is a thread the inhabitant chose to draw between two places — not a record either sector keeps of the other.
 
 ---
 
@@ -269,11 +301,18 @@ The following terms have specific meanings within Voidline and are to be used co
 | **CUSTODIAN** | The sector's AI entity. Ancient, local, sovereign. Not a bot. A character. |
 | **SIGNAL** | The presence and messaging layer. Also: the quality of presence an inhabitant emits. |
 | **UPLINK** | The real-time voice/video layer. Stateless rooms. The body of the platform. |
-| **LOCAL SYSTEM NODE** | The interface through which an inhabitant reads the sector's state. |
+| **LOCAL SYSTEM NODE** | The interface through which an inhabitant reads the sector's state — and, now, speaks into it. Hosts NULL, THREADS, and TRANSMISSIONS as switchable channels. |
 | **NULL** | Ephemeral chat. Fades by design. The ambient social texture of daily life. Not deleted — structurally absent. |
 | **TRANSMISSION** | A permanent authored artifact. The sector's curated memory. WARDEN+ authorship. |
 | **THREAD** | A structured ongoing signal. Named, purposeful, resolved when complete. |
+| **DIRECT THREAD** | A Thread sealed to exactly two signals — what other platforms call a DM. Not a separate kind of thing: the narrowest Thread there is. Private, two participants, no broadcast. |
 | **CUSTODIAN LOG** | Sector maintenance and system update record. Admin-maintained. Distinct from Transmissions. |
+| **VOIDLINE KEY (VK)** | The private artifact an inhabitant holds as their identity. Never given to the sector. The secret behind the fingerprint. |
+| **FINGERPRINT** | The one-way hash of a Voidline Key that a sector retains. Recognizes the key; cannot reconstruct it. What travels a corridor when the secret does not. |
+| **ROLE** | A sector-local grade of trust bound to a fingerprint. INHABITANT, WARDEN, ADMIN, or ARCHITECT. Says nothing about who you are in any other sector. |
+| **CAPABILITY** | A specific permission bound to a fingerprint within a sector. Capability follows trust; role sets the ceiling. |
+| **REGISTRATION MODE** | How a sector admits new keys: OPEN (self-mint), VERIFIED (provisional until affirmed), or INVITE-ONLY (vouched-in). A position on the spectrum of openness. |
+| **CORRIDOR-ACCESS REQUEST** | An inhabitant from elsewhere presenting a fingerprint (or asking for a fresh key) to enter a sector. The private key never crosses; only the fingerprint, only with consent. |
 | **APERTURE** | The quality and character of an inhabitant's presence signal. Not a status. |
 | **DRIFT** | An idle or fading presence state. Present but quiet. |
 | **DARK** | Off-grid. No signal. Absent. |
@@ -286,6 +325,20 @@ The following terms have specific meanings within Voidline and are to be used co
 | **BROADCASTING** | An Uplink aperture that is visible on the sector manifest. Its existence is announced. Its inhabitants are surfaced. The active, visible state. |
 | **SIGNAL DARK** | An Uplink aperture that has been removed from the sector manifest. It exists. It functions. It is not announced. Known only to those who hold its designation. |
 | **FOUNDING INHABITANT** | The first signal to enter a new aperture. The one who sets its broadcast state. The one who goes first into the quiet. |
+
+### A Note on Roles
+
+Roles are not rank for the sake of rank. They are graduated trust — each tier a wider circle of consequence, each granting capability in proportion to the responsibility it carries. The hierarchy describes how far a sector trusts a presence with the things that outlast a moment: its permanent memory, its governance, its shape.
+
+**INHABITANT** — The baseline presence. The ground that every other role stands on. An inhabitant lives in the sector fully: speaks in NULL, joins and opens Threads, enters and founds Uplink apertures, holds direct threads with others. The overwhelming majority of any healthy sector is — and should remain — simply inhabitants. To be an inhabitant is not to lack a role. It is the role.
+
+**WARDEN** — Trusted with the sector's permanent memory. A Warden may author, edit, and pin Transmissions — the artifacts the sector chooses to keep. This is the first tier where a presence acts on the sector's record rather than only its present moment. A Warden's words are meant to be found by people who have not yet arrived.
+
+**ADMIN** — Trusted with the sector's day-to-day governance. An Admin moderates, removes what should not persist, archives the artifacts of others, and tends the running order of the sector. Where a Warden writes the memory, an Admin keeps the house. This is the working hand of authority — the role that touches the sector most often.
+
+**ARCHITECT** — Trusted with the sector's shape. The founding authority, and usually a small number, often one. An Architect holds the decisions that define what the sector *is* — its openness, its custodian, the terms under which others materialize. The Architect is to a sector what the founding inhabitant is to an aperture: the one who went first into the quiet, and who remains answerable for the character of the place.
+
+Each tier contains those below it: an Architect can do what an Admin can, an Admin what a Warden can, a Warden what an inhabitant can. Trust accumulates upward; it is never assumed laterally. And every grade of it is local — a role is a fact about a presence *within these walls*, carried by a fingerprint the sector chose to elevate, meaningful nowhere else until another sector says so.
 
 ---
 
