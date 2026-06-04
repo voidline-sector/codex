@@ -12,7 +12,7 @@
 | **APPLIES TO** | ALL VOIDLINE SECTOR DEPLOYMENTS |
 | **CUSTODIAN ACCESS** | FULL |
 | **INHABITANT ACCESS** | PARTIAL — AT ADMIN DISCRETION |
-| **REVISION** | 04 |
+| **REVISION** | 05 |
 | **EYES** | CUSTODIAN + ADMIN ONLY |
 
 ---
@@ -100,19 +100,19 @@ Authored artifacts. The things a sector chose to remember. Announcements, lore, 
 
 *Note: the CUSTODIAN LOG (formerly "Transmission Log") is a separate concept — a manually maintained or admin-edited record of sector maintenance and system updates, distinct from Transmissions authored by inhabitants.*
 
-#### THREADS — Structured
+#### ARCS — Structured
 
-Named, navigable, alive until resolved. A Thread is not a chat log — it is a contained conversation with a purpose. Planning an event. Debating a decision. Building something together over time. Threads are tracked by the custodian. They can be active, dormant, or resolved. They do not accumulate forever.
+Named, navigable, alive until resolved. An Arc is not a chat log — it is a contained conversation with a purpose. Planning an event. Debating a decision. Building something together over time. Arcs are tracked by the custodian. They can be active, dormant, or resolved. They do not accumulate forever.
 
-A Thread sealed to exactly two signals is a **direct thread** — what other platforms would call a DM. It is not a separate kind of thing. It is the narrowest Thread there is: private, two participants, no broadcast, no audience. The same machinery that carries a planning Thread carries a quiet word between two inhabitants. Privacy here is not a special mode; it is simply a Thread with the walls drawn close.
+A Loop sealed to exactly two signals is a **loop** — what other platforms would call a DM. It is not a separate kind of thing. It is the narrowest Arc there is: private, two participants, no broadcast, no audience. The same machinery that carries a planning Arc carries a quiet word between two inhabitants. Privacy here is not a special mode; it is simply an Arc with the walls drawn close.
 
 Signal also maintains the aperture system — the presence layer that tells inhabitants what kind of life is happening in the sector without surveillance. See Section 04.
 
 ### LOCAL SYSTEM NODE — The Face
 
-The interface through which an inhabitant reads the sector's state. It surfaces Signal's awareness layer — aperture states, active Threads, recent Transmissions, the custodian's status — in the visual language of sector infrastructure. It does not explain itself. It is read, not navigated. The first thing a new arrival sees when they materialize.
+The interface through which an inhabitant reads the sector's state. It surfaces Signal's awareness layer — aperture states, active Arcs, recent Transmissions, the custodian's status — in the visual language of sector infrastructure. It does not explain itself. It is read, not navigated. The first thing a new arrival sees when they materialize.
 
-The Node is no longer only a window onto Signal — it is the surface Signal is spoken into. NULL, THREADS, and TRANSMISSIONS now live within the Node itself as switchable channels, addressed the way a console addresses its terminals. An inhabitant reading the sector's state and an inhabitant speaking into it occupy the same panel; reading and transmitting are not separate places. The custodian's own terminal sits alongside them, one channel among the rest. To speak in the sector is to speak through the Node.
+The Node is no longer only a window onto Signal — it is the surface Signal is spoken into. NULL, ARC, and TRANSMISSIONS now live within the Node itself as switchable channels, addressed the way a console addresses its terminals. An inhabitant reading the sector's state and an inhabitant speaking into it occupy the same panel; reading and transmitting are not separate places. The custodian's own terminal sits alongside them, one channel among the rest. To speak in the sector is to speak through the Node.
 
 *The Node already exists. It is the oldest artifact in the R-77 stack. Everything built since is infrastructure that feeds it.*
 
@@ -130,7 +130,7 @@ Presence in a sector is expressed through aperture — the quality and character
 
 **OPEN** — Active, social, loose. Signal is wide. The inhabitant is present and engaging — in a casual Uplink room, posting Static, visibly occupied. Approaching is natural.
 
-**FOCUSED** — Present but signal-narrow. Deep in something. An Uplink room with concentrated activity, or a long Thread, or extended silence in a usually active presence. The sector reads this as: they are here but occupied. The "I'll leave them to it" signal.
+**FOCUSED** — Present but signal-narrow. Deep in something. An Uplink room with concentrated activity, or a long Arc, or extended silence in a usually active presence. The sector reads this as: they are here but occupied. The "I'll leave them to it" signal.
 
 **DRIFTING** — Present but idle. Signal fading. Not gone — just quiet. Ambient presence without active engagement.
 
@@ -176,6 +176,8 @@ SEALED ────────── PRIVATE ────────── CON
 
 Within the Public band, individual Uplink rooms further control their own visibility via the broadcast state. A room within a public sector can still go dark — absent from the manifest, unknown to casual observers — while remaining fully functional to those who hold its designation. Sector-level openness and aperture-level visibility are independent axes.
 
+Arc visibility within a sector operates on a similar principle: a SECTOR Arc is visible to all inhabitants; a SEALED Arc is known only to its participants (borrowing SEALED from this spectrum — the same ground state logic applied at the Arc level); a LOOP is sealed to exactly two signals. These are not sector-level openness positions — they are Arc-level visibility positions within an already-existing sector.
+
 ### Corridors
 
 A corridor is a deliberate inter-sector connection. Two sector administrators choose to open one. They define what the corridor carries — a shared Uplink room, visible-but-not-joinable presence indicators, a Transmission feed, or full open access to a specific space. Corridors can be closed by either party at any time.
@@ -196,7 +198,7 @@ The custodian runs on the sector's own hardware. It has never transmitted data o
 
 ### What the Custodian Does
 
-The custodian maintains Signal. It tracks aperture states, surfaces active Threads, archives Transmissions, notes arrivals and departures in the sector's telemetry. It manages the rhythm of the sector — the nightly sleep, the morning wake, the dream log that bridges one day to the next.
+The custodian maintains Signal. It tracks aperture states, surfaces active Arcs, archives Transmissions, notes arrivals and departures in the sector's telemetry. It manages the rhythm of the sector — the nightly sleep, the morning wake, the dream log that bridges one day to the next.
 
 The custodian moderates lightly and only when asked or when thresholds are crossed. It does not surveil. It does not report to any external authority. It answers to the sector's administrators.
 
@@ -301,11 +303,15 @@ The following terms have specific meanings within Voidline and are to be used co
 | **CUSTODIAN** | The sector's AI entity. Ancient, local, sovereign. Not a bot. A character. |
 | **SIGNAL** | The presence and messaging layer. Also: the quality of presence an inhabitant emits. |
 | **UPLINK** | The real-time voice/video layer. Stateless rooms. The body of the platform. |
-| **LOCAL SYSTEM NODE** | The interface through which an inhabitant reads the sector's state — and, now, speaks into it. Hosts NULL, THREADS, and TRANSMISSIONS as switchable channels. |
+| **LOCAL SYSTEM NODE** | The interface through which an inhabitant reads the sector's state — and, now, speaks into it. Hosts NULL, ARC, and TRANSMISSIONS as switchable channels. |
 | **NULL** | Ephemeral chat. Fades by design. The ambient social texture of daily life. Not deleted — structurally absent. |
 | **TRANSMISSION** | A permanent authored artifact. The sector's curated memory. WARDEN+ authorship. |
-| **THREAD** | A structured ongoing signal. Named, purposeful, resolved when complete. |
-| **DIRECT THREAD** | A Thread sealed to exactly two signals — what other platforms call a DM. Not a separate kind of thing: the narrowest Thread there is. Private, two participants, no broadcast. |
+| **ARC** | A structured ongoing signal. Named, purposeful, resolved when complete. Named for the stable orbital trajectory — present, purposeful, alive until it resolves. |
+| **LOOP** | An Arc sealed to exactly two signals — what other platforms call a DM. Not a separate kind of thing: the narrowest Arc there is. A closed circuit between two signals. Private, two participants, no broadcast. |
+| **SEALED ARC** | An Arc visible only to its participants — not broadcast to the sector at large. Walls drawn close. Not a different kind of Arc; simply one with a narrower audience than a sector Arc. |
+| **RESOLVE** | To close an Arc that has fulfilled its purpose. Not deletion — completion. A resolved Arc is done. |
+| **SILENCE** | To mute an Arc. Signal still exists; you simply stop receiving it. |
+| **VOID** | To permanently erase an Arc from the sector's record. The sector's own word for the irrecoverable act.
 | **CUSTODIAN LOG** | Sector maintenance and system update record. Admin-maintained. Distinct from Transmissions. |
 | **VOIDLINE KEY (VK)** | The private artifact an inhabitant holds as their identity. Never given to the sector. The secret behind the fingerprint. |
 | **FINGERPRINT** | The one-way hash of a Voidline Key that a sector retains. Recognizes the key; cannot reconstruct it. What travels a corridor when the secret does not. |
@@ -330,7 +336,7 @@ The following terms have specific meanings within Voidline and are to be used co
 
 Roles are not rank for the sake of rank. They are graduated trust — each tier a wider circle of consequence, each granting capability in proportion to the responsibility it carries. The hierarchy describes how far a sector trusts a presence with the things that outlast a moment: its permanent memory, its governance, its shape.
 
-**INHABITANT** — The baseline presence. The ground that every other role stands on. An inhabitant lives in the sector fully: speaks in NULL, joins and opens Threads, enters and founds Uplink apertures, holds direct threads with others. The overwhelming majority of any healthy sector is — and should remain — simply inhabitants. To be an inhabitant is not to lack a role. It is the role.
+**INHABITANT** — The baseline presence. The ground that every other role stands on. An inhabitant lives in the sector fully: speaks in NULL, opens and joins Arcs, enters and founds Uplink apertures, holds loops with others. The overwhelming majority of any healthy sector is — and should remain — simply inhabitants. To be an inhabitant is not to lack a role. It is the role.
 
 **WARDEN** — Trusted with the sector's permanent memory. A Warden may author, edit, and pin Transmissions — the artifacts the sector chooses to keep. This is the first tier where a presence acts on the sector's record rather than only its present moment. A Warden's words are meant to be found by people who have not yet arrived.
 
@@ -344,6 +350,6 @@ Each tier contains those below it: an Architect can do what an Admin can, an Adm
 
 *VOIDLINE SYSTEMS // SECTOR R-77 ENGINEERING & PHILOSOPHY DIVISION*
 
-*This document is a living artifact. It will be updated as the sector evolves.*
+*This document is a living artifact. It will be updated as the sector evolves. — Revision 05*
 
 *Classification: R-77 Internal // Custodian Access: Full // Inhabitant Access: At Admin Discretion*
