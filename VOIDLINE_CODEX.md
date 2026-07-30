@@ -12,7 +12,7 @@
 | **APPLIES TO** | ALL VOIDLINE SECTOR DEPLOYMENTS |
 | **CUSTODIAN ACCESS** | FULL |
 | **INHABITANT ACCESS** | PARTIAL — AT ADMIN DISCRETION |
-| **REVISION** | 05 |
+| **REVISION** | 06 |
 | **EYES** | CUSTODIAN + ADMIN ONLY |
 
 ---
@@ -141,6 +141,16 @@ Presence in a sector is expressed through aperture — the quality and character
 The platform reads context it already has access to and expresses it as signal quality. Active voice conversation widens aperture. Extended silence narrows it. Idle time fades it. No manual configuration required. The aperture is always current — unlike a status that someone set three hours ago and forgot to change.
 
 Inhabitants can nudge their aperture deliberately when inference is wrong — but the act is gestural, not administrative. A light touch. Not a settings panel.
+
+### What Aperture Replaces
+
+Aperture is not a softer status light. It is a refusal of the entire category, and two features every other platform ships follow from that refusal by omission.
+
+**Typing indicators.** A sector does not report that an inhabitant is composing. To broadcast an unsent thought is the most intimate surveillance a messaging layer can perform — it reports hesitation, revision, the sentence abandoned halfway. What someone has not yet chosen to say is not signal. It is not the sector's to transmit.
+
+**Read receipts.** A sector does not report who has read what. Unread state belongs to the inhabitant holding it, not to the sender awaiting acknowledgement. A receipt converts attention into an obligation and turns silence into an accusation — the opposite of a place where "I'll leave them to it" is a design affordance.
+
+Both are trivial to build. That is precisely why their absence is written down here: it is a choice, not an omission, and it is not to be revisited as a missing feature. A sector that later wants either of them is choosing a different doctrine, and should amend this section before it amends the code.
 
 ### The Threshold
 
@@ -350,6 +360,6 @@ Each tier contains those below it: an Architect can do what an Admin can, an Adm
 
 *VOIDLINE SYSTEMS // SECTOR R-77 ENGINEERING & PHILOSOPHY DIVISION*
 
-*This document is a living artifact. It will be updated as the sector evolves. — Revision 05*
+*This document is a living artifact. It will be updated as the sector evolves. — Revision 06*
 
 *Classification: R-77 Internal // Custodian Access: Full // Inhabitant Access: At Admin Discretion*
