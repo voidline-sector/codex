@@ -828,6 +828,24 @@
     .status-key { min-width: 0; }
   }
 
+  /* .masthead-meta is a two-span flex row with space-between, no gap and no
+     wrap rule. Narrow enough and both spans wrap internally while the 0.2em
+     letter-spacing pushes them together, so the sector line and the SIGNAL
+     ACTIVE badge interleave into each other. A gap keeps them apart at every
+     width; below 700px the left string needs the full measure to itself, so
+     the badge moves under it. Same breakpoint as the status grid. */
+  .masthead-meta { gap: 24px; flex-wrap: wrap; }
+
+  @media (max-width: 700px) {
+    .masthead-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      letter-spacing: 0.12em;
+      margin-bottom: 36px;
+    }
+  }
+
   /* Signal-type accents under the rev-05 lexicon (NULL / ARC /
      TRANSMISSIONS). The originals — .static / .thread / .trans —
      are left in place above; these are their current names. */
