@@ -785,6 +785,49 @@
      original design stays diffable against its source.
      ═══════════════════════════════════════════════════════════ */
 
+  /* ── CONTRAST ────────────────────────────────────────────
+     The dim end of the palette was below WCAG AA and unreadable on a
+     phone — the status keys and TOC numbers in particular rendered as
+     near-invisible grey. Measured against --panel (#0d1f1f), the worst
+     of the four backgrounds these colours sit on:
+
+       --dim         2.45:1  FAILED   -> 6.56:1
+       --dimmer      1.40:1  FAILED   -> 4.67:1
+       --teal-dim    3.30:1  large    -> 5.07:1
+       --orange-dim  2.28:1  FAILED   -> 3.54:1
+
+     Overridden here rather than edited above, so the original palette
+     stays intact and diffable against its source. The ramp is
+     RE-SPACED, not just lifted: white > dim > teal-dim > dimmer stays
+     ordered, so the visual hierarchy is unchanged — every step in it is
+     now simply above the legibility floor. Body text clears 4.5:1;
+     --orange-dim is held to 3:1 because it is only the '// ' prefix
+     glyph and the .transmission border, never body copy.
+
+     Hues are preserved — each colour was scaled along its own channel
+     ratios, not replaced. Do not darken these back toward the originals
+     without re-measuring. */
+  :root {
+    --dim:        #68acac;  /* was #3a6060 */
+    --dimmer:     #4b9191;  /* was #1e3a3a */
+    --teal-dim:   #099c9c;  /* was #007a7a */
+    --orange-dim: #a4630c;  /* was #7a4a00 */
+  }
+
+  /* The status grid was a hard two-column grid with a 160px minimum on
+     the key, and no breakpoint. Below roughly 700px the value column
+     was squeezed to nothing and the right-hand pair — CLASSIFICATION,
+     APPLIES TO, INHABITANT ACCESS, EYES — pushed out of view entirely.
+     That read as "too dark to see" on a phone but was a layout fault,
+     not a contrast one. */
+  @media (max-width: 700px) {
+    .status-grid { grid-template-columns: 1fr; gap: 0; }
+  }
+  @media (max-width: 460px) {
+    .status-row { flex-direction: column; gap: 2px; padding: 6px 0; }
+    .status-key { min-width: 0; }
+  }
+
   /* Signal-type accents under the rev-05 lexicon (NULL / ARC /
      TRANSMISSIONS). The originals — .static / .thread / .trans —
      are left in place above; these are their current names. */
