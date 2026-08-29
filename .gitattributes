@@ -1,0 +1,4 @@
+# LF everywhere, working tree included. build.mjs writes LF, so this is what
+# makes the CI "refuse to publish a stale render" check comparable between a
+# Windows author and an Ubuntu runner.
+* text=auto eol=lf

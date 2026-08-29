@@ -1,0 +1,14 @@
+{
+  "name": "voidline-codex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Source and build for THE VOIDLINE CODEX — codex.voidline.gg",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  }
+}

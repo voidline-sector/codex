@@ -1,0 +1,70 @@
+name: deploy
+
+# THE VOIDLINE CODEX -> codex.voidline.gg
+#
+# Publishing is a rebuild, never a copy. The page that goes live is generated
+# from VOIDLINE_CODEX.md on every push; there is no step in which anyone edits
+# HTML by hand. Revisions 01 and 02 were hand-authored adaptations, which is
+# how the published page came to sit five revisions behind its source.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm ci
+
+      # Runs the integrity checks: every Contents entry must resolve to a real
+      # section, the counts must agree, and a malformed lexicon row fails the
+      # build rather than silently rendering as a plain table.
+      - name: Build the codex
+        run: node build.mjs
+
+      # The committed index.html must be exactly what the source produces. If
+      # this fails, someone edited the HTML directly or forgot to rebuild —
+      # both are the failure mode this pipeline exists to prevent.
+      - name: Refuse to publish a stale render
+        run: |
+          if ! git diff --exit-code -- index.html; then
+            echo "::error::index.html does not match what VOIDLINE_CODEX.md builds. Run 'npm run build' and commit the result."
+            exit 1
+          fi
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp index.html CNAME _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

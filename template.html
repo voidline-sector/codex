@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE VOIDLINE CODEX // SECTOR R-77</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
+<style>
+
+  /* ── VARIABLES ─────────────────────────────────────────── */
+  :root {
+    --void:       #020c0c;
+    --deep:       #050f0f;
+    --surface:    #091414;
+    --panel:      #0d1f1f;
+    --border:     #0f2a2a;
+    --teal:       #00c8c8;
+    --teal-dim:   #007a7a;
+    --teal-ghost: #00c8c815;
+    --orange:     #c87800;
+    --orange-dim: #7a4a00;
+    --orange-glow:#ff9900;
+    --white:      #c8e8e8;
+    --dim:        #3a6060;
+    --dimmer:     #1e3a3a;
+    --red:        #c84040;
+    --scan:       rgba(0,200,200,0.03);
+    --font-mono:  'Share Tech Mono', monospace;
+    --font-head:  'Orbitron', monospace;
+    --font-crt:   'VT323', monospace;
+  }
+
+  /* ── RESET ─────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── SCROLLBAR ─────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: var(--teal-dim); border-radius: 0; }
+
+  /* ── BODY ──────────────────────────────────────────────── */
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+    animation: scanroll 12s linear infinite;
+  }
+
+  /* Vignette */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @keyframes scanroll {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+  }
+
+  /* ── NOISE TEXTURE ─────────────────────────────────────── */
+  .noise {
+    position: fixed;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 998;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  /* ── LAYOUT ────────────────────────────────────────────── */
+  .wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FIXED NAV ─────────────────────────────────────────── */
+  .sidenav {
+    position: fixed;
+    left: max(16px, calc(50% - 480px));
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+    opacity: 0;
+    animation: fadein 1s 2s forwards;
+  }
+
+  .sidenav a {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--dimmer);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s, text-shadow 0.2s;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .sidenav a:hover {
+    color: var(--teal);
+    text-shadow: 0 0 8px var(--teal);
+  }
+
+  @media (max-width: 1100px) { .sidenav { display: none; } }
+
+  /* ── MASTHEAD ──────────────────────────────────────────── */
+  .masthead {
+    padding: 60px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead-meta {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .masthead-meta .live {
+    color: var(--red);
+    animation: blink 1.4s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .masthead-title {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 6vw, 64px);
+    font-weight: 900;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1;
+    text-shadow:
+      0 0 20px rgba(0,200,200,0.4),
+      0 0 60px rgba(0,200,200,0.15);
+    margin-bottom: 16px;
+    animation: glitch 8s infinite;
+  }
+
+  @keyframes glitch {
+    0%,94%,100% { clip-path: none; transform: none; }
+    95% {
+      clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+      transform: translate(-2px, 0);
+    }
+    96% {
+      clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+      transform: translate(2px, 0);
+    }
+    97% { clip-path: none; transform: none; }
+  }
+
+  .masthead-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 48px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+
+  .status-row {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    padding: 3px 0;
+  }
+
+  .status-key { color: var(--dim); min-width: 160px; }
+  .status-val { color: var(--teal); }
+  .status-val.warn { color: var(--orange); }
+
+  /* ── SECTION ───────────────────────────────────────────── */
+  .section {
+    margin-top: 72px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadein 0.6s forwards;
+  }
+
+  .section:nth-child(2)  { animation-delay: 0.1s; }
+  .section:nth-child(3)  { animation-delay: 0.2s; }
+  .section:nth-child(4)  { animation-delay: 0.3s; }
+  .section:nth-child(5)  { animation-delay: 0.35s; }
+  .section:nth-child(6)  { animation-delay: 0.4s; }
+  .section:nth-child(7)  { animation-delay: 0.45s; }
+  .section:nth-child(8)  { animation-delay: 0.5s; }
+  .section:nth-child(9)  { animation-delay: 0.55s; }
+  .section:nth-child(10) { animation-delay: 0.6s; }
+  .section:nth-child(11) { animation-delay: 0.65s; }
+
+  @keyframes fadein {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--teal-dim);
+    position: relative;
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 40%;
+    height: 1px;
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+  }
+
+  .section-num {
+    font-family: var(--font-head);
+    font-size: 11px;
+    color: var(--teal-dim);
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(13px, 2vw, 17px);
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(0,200,200,0.3);
+  }
+
+  /* ── SUBSECTION ────────────────────────────────────────── */
+  .sub {
+    margin: 36px 0 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .sub::before { content: '// '; color: var(--orange-dim); }
+
+  /* ── BODY TEXT ─────────────────────────────────────────── */
+  p {
+    color: var(--white);
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    line-height: 1.9;
+  }
+
+  p.dim {
+    color: var(--dim);
+    font-size: 12px;
+  }
+
+  /* ── QUOTE ─────────────────────────────────────────────── */
+  blockquote {
+    margin: 32px 0;
+    padding: 20px 24px;
+    border-left: 3px solid var(--orange);
+    background: linear-gradient(90deg, rgba(200,120,0,0.06), transparent);
+    color: var(--orange);
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  blockquote::before {
+    content: '>';
+    position: absolute;
+    left: -14px;
+    top: 18px;
+    color: var(--orange-dim);
+    font-style: normal;
+  }
+
+  /* ── TERM ENTRIES ──────────────────────────────────────── */
+  .term-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .term-entry {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .term-entry:last-child { border-bottom: none; }
+
+  .term-entry:hover {
+    background: var(--teal-ghost);
+  }
+
+  .term-key {
+    padding: 12px 16px;
+    color: var(--teal);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    font-weight: bold;
+  }
+
+  .term-val {
+    padding: 12px 16px;
+    color: var(--white);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* ── STACK CARDS ───────────────────────────────────────── */
+  .stack-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin: 24px 0;
+  }
+
+  .stack-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .stack-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+
+  .stack-card.uplink::before   { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+  .stack-card.signal::before   { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+  .stack-card.node::before     { background: var(--teal-dim); box-shadow: 0 0 8px var(--teal-dim); }
+
+  .stack-card:hover {
+    border-color: var(--teal-dim);
+    background: #0f2020;
+  }
+
+  .card-label {
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .card-label.teal   { color: var(--teal); text-shadow: 0 0 8px rgba(0,200,200,0.4); }
+  .card-label.orange { color: var(--orange); }
+  .card-label.dim    { color: var(--teal-dim); }
+
+  .card-role {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 12.5px;
+    color: var(--white);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ── APERTURE STATES ───────────────────────────────────── */
+  .aperture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 600px) { .aperture-grid { grid-template-columns: 1fr; } }
+
+  .aperture-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+  }
+
+  .aperture-indicator {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+    position: relative;
+    top: -1px;
+  }
+
+  .aperture-indicator.open   { background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulse 2s infinite; }
+  .aperture-indicator.focused{ background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+  .aperture-indicator.drifting{ background: var(--teal-dim); animation: drift 3s ease-in-out infinite; }
+  .aperture-indicator.dark   { background: var(--dimmer); border: 1px solid var(--dim); }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 4px var(--teal); }
+    50%      { box-shadow: 0 0 16px var(--teal), 0 0 32px rgba(0,200,200,0.3); }
+  }
+
+  @keyframes drift {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+  }
+
+  .aperture-name {
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .aperture-desc {
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── SPECTRUM BAR ──────────────────────────────────────── */
+  .spectrum {
+    margin: 24px 0;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+  }
+
+  .spectrum-label {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+
+  .spectrum-bar {
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      var(--dimmer) 0%,
+      var(--teal-dim) 33%,
+      var(--orange) 66%,
+      var(--teal) 100%
+    );
+    margin-bottom: 8px;
+    box-shadow: 0 0 8px rgba(0,200,200,0.2);
+  }
+
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── PRINCIPLE CARDS ───────────────────────────────────── */
+  .principles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 16px 0;
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .principle:hover { background: #0f2020; }
+
+  .principle-num {
+    background: var(--teal-ghost);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 16px;
+    font-family: var(--font-head);
+    font-size: 10px;
+    color: var(--teal-dim);
+    border-right: 1px solid var(--border);
+  }
+
+  .principle-content { padding: 16px 20px; }
+
+  .principle-title {
+    font-family: var(--font-head);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+
+  .principle-body {
+    font-size: 12.5px;
+    color: var(--white);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ── SIGNAL TYPES ──────────────────────────────────────── */
+  .signal-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 600px) { .signal-types { grid-template-columns: 1fr; } }
+
+  .signal-type {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .signal-type::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .signal-type.static::after  { background: var(--teal-dim); }
+  .signal-type.trans::after   { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+  .signal-type.thread::after  { background: var(--teal); box-shadow: 0 0 6px var(--teal); }
+
+  .signal-type-name {
+    font-family: var(--font-head);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+  }
+
+  .signal-type.static .signal-type-name  { color: var(--teal-dim); }
+  .signal-type.trans .signal-type-name   { color: var(--orange); }
+  .signal-type.thread .signal-type-name  { color: var(--teal); }
+
+  .signal-type-nature {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .signal-type-body {
+    font-size: 12px;
+    color: var(--white);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── LEXICON ───────────────────────────────────────────── */
+  .lexicon {
+    column-count: 2;
+    column-gap: 2px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 600px) { .lexicon { column-count: 1; } }
+
+  .lex-entry {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    margin-bottom: 2px;
+    break-inside: avoid;
+    transition: background 0.15s;
+  }
+
+  .lex-entry:hover { background: var(--teal-ghost); }
+
+  .lex-key {
+    font-family: var(--font-head);
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    margin-bottom: 3px;
+  }
+
+  .lex-val {
+    font-size: 11.5px;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+
+  /* ── RULE ──────────────────────────────────────────────── */
+  .rule {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0 0;
+    position: relative;
+  }
+
+  .rule::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 60px; height: 1px;
+    background: var(--teal);
+    box-shadow: 0 0 6px var(--teal);
+  }
+
+  /* ── FOOTER ────────────────────────────────────────────── */
+  .footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 11px;
+    color: var(--dimmer);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .footer .codex-sig {
+    font-family: var(--font-head);
+    font-size: 13px;
+    color: var(--teal-dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+  }
+
+  /* ── GLITCH TEXT ───────────────────────────────────────── */
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* ── TOC ───────────────────────────────────────────────── */
+  .toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin: 32px 0 0;
+  }
+
+  .toc-title {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 32px;
+  }
+
+  @media (max-width: 500px) { .toc-list { grid-template-columns: 1fr; } }
+
+  .toc-list li a {
+    font-size: 12px;
+    color: var(--dim);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    display: flex;
+    gap: 8px;
+  }
+
+  .toc-list li a:hover { color: var(--teal); }
+
+  .toc-list .toc-num { color: var(--dimmer); font-size: 11px; }
+
+  /* ── TRANSMISSION HIGHLIGHT ─────────────────────────────── */
+  .transmission {
+    border: 1px solid var(--orange-dim);
+    background: rgba(200,120,0,0.04);
+    padding: 20px 24px;
+    margin: 24px 0;
+    position: relative;
+  }
+
+  .transmission::before {
+    content: 'TRANSMISSION ACTIVE';
+    position: absolute;
+    top: -9px;
+    left: 16px;
+    background: var(--void);
+    padding: 0 8px;
+    font-size: 9px;
+    color: var(--orange);
+    letter-spacing: 0.2em;
+  }
+
+  .transmission p {
+    color: var(--orange);
+    font-style: italic;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* ── CURSOR BLINK ──────────────────────────────────────── */
+  .cursor::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+    color: var(--teal);
+  }
+
+
+  /* ══ BUILD ADDITIONS ═══════════════════════════════════════
+     Everything above this line is the original hand-authored
+     stylesheet, copied verbatim from VOIDLINE_CODEX_v2.html and
+     never edited. Additions the generator needs go below, so the
+     original design stays diffable against its source.
+     ═══════════════════════════════════════════════════════════ */
+
+  /* Signal-type accents under the rev-05 lexicon (NULL / ARC /
+     TRANSMISSIONS). The originals — .static / .thread / .trans —
+     are left in place above; these are their current names. */
+  .signal-type.null::after   { background: var(--teal-dim); }
+  .signal-type.arc::after    { background: var(--teal); box-shadow: 0 0 6px var(--teal); }
+  .signal-type.tx::after     { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+
+  .signal-type.null .signal-type-name { color: var(--teal-dim); }
+  .signal-type.arc .signal-type-name  { color: var(--teal); }
+  .signal-type.tx .signal-type-name   { color: var(--orange); }
+
+  /* Generated prose that has no bespoke component: plain h4 runs
+     inside a section (e.g. the sub-headings under a term grid). */
+  .section h4 {
+    font-family: var(--font-head);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--teal-dim);
+    margin: 28px 0 12px;
+    text-transform: uppercase;
+  }
+
+  /* Fallback table styling — used when a markdown table is not the
+     lexicon (the lexicon gets .lexicon instead). */
+  .section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .section table th,
+  .section table td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .section table th {
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--teal-dim);
+  }
+
+  /* Preformatted blocks that are not the openness spectrum. */
+  .section pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--teal-dim);
+    margin: 20px 0;
+  }
+
+  .section ul, .section ol { margin: 16px 0 16px 24px; }
+  .section li { margin-bottom: 8px; }
+
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!--SIDENAV-->
+
+<div class="wrapper">
+
+  <!-- ══ MASTHEAD ══════════════════════════════════════════ -->
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span>VOIDLINE SYSTEMS // SECTOR R-77 // ENGINEERING &amp; PHILOSOPHY DIVISION</span>
+      <span>[ <span class="live">●</span> SIGNAL ACTIVE ]</span>
+    </div>
+
+    <div class="masthead-title glitch-text">THE VOIDLINE CODEX</div>
+    <div class="masthead-sub"><!--SUBTITLE--></div>
+
+<!--STATUS_GRID-->
+
+<!--TOC-->
+  </header>
+
+<!--SECTIONS-->
+
+  <!-- ══ FOOTER ══════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="rule" style="margin-bottom:40px;"></div>
+    <div class="codex-sig">[ END OF DOCUMENT ]</div>
+    <p>VOIDLINE SYSTEMS // SECTOR R-77 ENGINEERING &amp; PHILOSOPHY DIVISION</p>
+    <p>THIS DOCUMENT IS A LIVING ARTIFACT. IT WILL BE UPDATED AS THE SECTOR EVOLVES. — REVISION <!--REVISION--></p>
+    <p style="margin-top:8px;">CLASSIFICATION: R-77 INTERNAL &nbsp;//&nbsp; CUSTODIAN ACCESS: FULL &nbsp;//&nbsp; INHABITANT ACCESS: AT ADMIN DISCRETION</p>
+  </footer>
+
+</div>
+</body>
+</html>

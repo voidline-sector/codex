@@ -321,7 +321,7 @@ The following terms have specific meanings within Voidline and are to be used co
 | **SEALED ARC** | An Arc visible only to its participants — not broadcast to the sector at large. Walls drawn close. Not a different kind of Arc; simply one with a narrower audience than a sector Arc. |
 | **RESOLVE** | To close an Arc that has fulfilled its purpose. Not deletion — completion. A resolved Arc is done. |
 | **SILENCE** | To mute an Arc. Signal still exists; you simply stop receiving it. |
-| **VOID** | To permanently erase an Arc from the sector's record. The sector's own word for the irrecoverable act.
+| **VOID** | To permanently erase an Arc from the sector's record. The sector's own word for the irrecoverable act. |
 | **CUSTODIAN LOG** | Sector maintenance and system update record. Admin-maintained. Distinct from Transmissions. |
 | **VOIDLINE KEY (VK)** | The private artifact an inhabitant holds as their identity. Never given to the sector. The secret behind the fingerprint. |
 | **FINGERPRINT** | The one-way hash of a Voidline Key that a sector retains. Recognizes the key; cannot reconstruct it. What travels a corridor when the secret does not. |

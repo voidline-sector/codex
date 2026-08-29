@@ -1,0 +1,6 @@
+node_modules/
+
+# Superseded revision snapshots. Every one of these is now a commit — see
+# `git log VOIDLINE_CODEX.md` and the rev-NN tags. Kept on disk only until
+# the seeded history has been verified; safe to delete after that.
+VOIDLINE_CODEX-v*.md

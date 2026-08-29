@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE VOIDLINE CODEX // SECTOR R-77</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=VT323&display=swap" rel="stylesheet">
+<style>
+
+  /* ── VARIABLES ─────────────────────────────────────────── */
+  :root {
+    --void:       #020c0c;
+    --deep:       #050f0f;
+    --surface:    #091414;
+    --panel:      #0d1f1f;
+    --border:     #0f2a2a;
+    --teal:       #00c8c8;
+    --teal-dim:   #007a7a;
+    --teal-ghost: #00c8c815;
+    --orange:     #c87800;
+    --orange-dim: #7a4a00;
+    --orange-glow:#ff9900;
+    --white:      #c8e8e8;
+    --dim:        #3a6060;
+    --dimmer:     #1e3a3a;
+    --red:        #c84040;
+    --scan:       rgba(0,200,200,0.03);
+    --font-mono:  'Share Tech Mono', monospace;
+    --font-head:  'Orbitron', monospace;
+    --font-crt:   'VT323', monospace;
+  }
+
+  /* ── RESET ─────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── SCROLLBAR ─────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: var(--teal-dim); border-radius: 0; }
+
+  /* ── BODY ──────────────────────────────────────────────── */
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+    animation: scanroll 12s linear infinite;
+  }
+
+  /* Vignette */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @keyframes scanroll {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+  }
+
+  /* ── NOISE TEXTURE ─────────────────────────────────────── */
+  .noise {
+    position: fixed;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 998;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  /* ── LAYOUT ────────────────────────────────────────────── */
+  .wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FIXED NAV ─────────────────────────────────────────── */
+  .sidenav {
+    position: fixed;
+    left: max(16px, calc(50% - 480px));
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+    opacity: 0;
+    animation: fadein 1s 2s forwards;
+  }
+
+  .sidenav a {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--dimmer);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s, text-shadow 0.2s;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .sidenav a:hover {
+    color: var(--teal);
+    text-shadow: 0 0 8px var(--teal);
+  }
+
+  @media (max-width: 1100px) { .sidenav { display: none; } }
+
+  /* ── MASTHEAD ──────────────────────────────────────────── */
+  .masthead {
+    padding: 60px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead-meta {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .masthead-meta .live {
+    color: var(--red);
+    animation: blink 1.4s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .masthead-title {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 6vw, 64px);
+    font-weight: 900;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1;
+    text-shadow:
+      0 0 20px rgba(0,200,200,0.4),
+      0 0 60px rgba(0,200,200,0.15);
+    margin-bottom: 16px;
+    animation: glitch 8s infinite;
+  }
+
+  @keyframes glitch {
+    0%,94%,100% { clip-path: none; transform: none; }
+    95% {
+      clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+      transform: translate(-2px, 0);
+    }
+    96% {
+      clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+      transform: translate(2px, 0);
+    }
+    97% { clip-path: none; transform: none; }
+  }
+
+  .masthead-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 48px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+
+  .status-row {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    padding: 3px 0;
+  }
+
+  .status-key { color: var(--dim); min-width: 160px; }
+  .status-val { color: var(--teal); }
+  .status-val.warn { color: var(--orange); }
+
+  /* ── SECTION ───────────────────────────────────────────── */
+  .section {
+    margin-top: 72px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadein 0.6s forwards;
+  }
+
+  .section:nth-child(2)  { animation-delay: 0.1s; }
+  .section:nth-child(3)  { animation-delay: 0.2s; }
+  .section:nth-child(4)  { animation-delay: 0.3s; }
+  .section:nth-child(5)  { animation-delay: 0.35s; }
+  .section:nth-child(6)  { animation-delay: 0.4s; }
+  .section:nth-child(7)  { animation-delay: 0.45s; }
+  .section:nth-child(8)  { animation-delay: 0.5s; }
+  .section:nth-child(9)  { animation-delay: 0.55s; }
+  .section:nth-child(10) { animation-delay: 0.6s; }
+  .section:nth-child(11) { animation-delay: 0.65s; }
+
+  @keyframes fadein {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--teal-dim);
+    position: relative;
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 40%;
+    height: 1px;
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+  }
+
+  .section-num {
+    font-family: var(--font-head);
+    font-size: 11px;
+    color: var(--teal-dim);
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(13px, 2vw, 17px);
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(0,200,200,0.3);
+  }
+
+  /* ── SUBSECTION ────────────────────────────────────────── */
+  .sub {
+    margin: 36px 0 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .sub::before { content: '// '; color: var(--orange-dim); }
+
+  /* ── BODY TEXT ─────────────────────────────────────────── */
+  p {
+    color: var(--white);
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    line-height: 1.9;
+  }
+
+  p.dim {
+    color: var(--dim);
+    font-size: 12px;
+  }
+
+  /* ── QUOTE ─────────────────────────────────────────────── */
+  blockquote {
+    margin: 32px 0;
+    padding: 20px 24px;
+    border-left: 3px solid var(--orange);
+    background: linear-gradient(90deg, rgba(200,120,0,0.06), transparent);
+    color: var(--orange);
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  blockquote::before {
+    content: '>';
+    position: absolute;
+    left: -14px;
+    top: 18px;
+    color: var(--orange-dim);
+    font-style: normal;
+  }
+
+  /* ── TERM ENTRIES ──────────────────────────────────────── */
+  .term-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .term-entry {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .term-entry:last-child { border-bottom: none; }
+
+  .term-entry:hover {
+    background: var(--teal-ghost);
+  }
+
+  .term-key {
+    padding: 12px 16px;
+    color: var(--teal);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    font-weight: bold;
+  }
+
+  .term-val {
+    padding: 12px 16px;
+    color: var(--white);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* ── STACK CARDS ───────────────────────────────────────── */
+  .stack-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin: 24px 0;
+  }
+
+  .stack-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .stack-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+
+  .stack-card.uplink::before   { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+  .stack-card.signal::before   { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+  .stack-card.node::before     { background: var(--teal-dim); box-shadow: 0 0 8px var(--teal-dim); }
+
+  .stack-card:hover {
+    border-color: var(--teal-dim);
+    background: #0f2020;
+  }
+
+  .card-label {
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .card-label.teal   { color: var(--teal); text-shadow: 0 0 8px rgba(0,200,200,0.4); }
+  .card-label.orange { color: var(--orange); }
+  .card-label.dim    { color: var(--teal-dim); }
+
+  .card-role {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 12.5px;
+    color: var(--white);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ── APERTURE STATES ───────────────────────────────────── */
+  .aperture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 600px) { .aperture-grid { grid-template-columns: 1fr; } }
+
+  .aperture-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+  }
+
+  .aperture-indicator {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+    position: relative;
+    top: -1px;
+  }
+
+  .aperture-indicator.open   { background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulse 2s infinite; }
+  .aperture-indicator.focused{ background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+  .aperture-indicator.drifting{ background: var(--teal-dim); animation: drift 3s ease-in-out infinite; }
+  .aperture-indicator.dark   { background: var(--dimmer); border: 1px solid var(--dim); }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 4px var(--teal); }
+    50%      { box-shadow: 0 0 16px var(--teal), 0 0 32px rgba(0,200,200,0.3); }
+  }
+
+  @keyframes drift {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+  }
+
+  .aperture-name {
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .aperture-desc {
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── SPECTRUM BAR ──────────────────────────────────────── */
+  .spectrum {
+    margin: 24px 0;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+  }
+
+  .spectrum-label {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+
+  .spectrum-bar {
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      var(--dimmer) 0%,
+      var(--teal-dim) 33%,
+      var(--orange) 66%,
+      var(--teal) 100%
+    );
+    margin-bottom: 8px;
+    box-shadow: 0 0 8px rgba(0,200,200,0.2);
+  }
+
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── PRINCIPLE CARDS ───────────────────────────────────── */
+  .principles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 16px 0;
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .principle:hover { background: #0f2020; }
+
+  .principle-num {
+    background: var(--teal-ghost);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 16px;
+    font-family: var(--font-head);
+    font-size: 10px;
+    color: var(--teal-dim);
+    border-right: 1px solid var(--border);
+  }
+
+  .principle-content { padding: 16px 20px; }
+
+  .principle-title {
+    font-family: var(--font-head);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+
+  .principle-body {
+    font-size: 12.5px;
+    color: var(--white);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ── SIGNAL TYPES ──────────────────────────────────────── */
+  .signal-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 600px) { .signal-types { grid-template-columns: 1fr; } }
+
+  .signal-type {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .signal-type::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .signal-type.static::after  { background: var(--teal-dim); }
+  .signal-type.trans::after   { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+  .signal-type.thread::after  { background: var(--teal); box-shadow: 0 0 6px var(--teal); }
+
+  .signal-type-name {
+    font-family: var(--font-head);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+  }
+
+  .signal-type.static .signal-type-name  { color: var(--teal-dim); }
+  .signal-type.trans .signal-type-name   { color: var(--orange); }
+  .signal-type.thread .signal-type-name  { color: var(--teal); }
+
+  .signal-type-nature {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .signal-type-body {
+    font-size: 12px;
+    color: var(--white);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── LEXICON ───────────────────────────────────────────── */
+  .lexicon {
+    column-count: 2;
+    column-gap: 2px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 600px) { .lexicon { column-count: 1; } }
+
+  .lex-entry {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    margin-bottom: 2px;
+    break-inside: avoid;
+    transition: background 0.15s;
+  }
+
+  .lex-entry:hover { background: var(--teal-ghost); }
+
+  .lex-key {
+    font-family: var(--font-head);
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    margin-bottom: 3px;
+  }
+
+  .lex-val {
+    font-size: 11.5px;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+
+  /* ── RULE ──────────────────────────────────────────────── */
+  .rule {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0 0;
+    position: relative;
+  }
+
+  .rule::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 60px; height: 1px;
+    background: var(--teal);
+    box-shadow: 0 0 6px var(--teal);
+  }
+
+  /* ── FOOTER ────────────────────────────────────────────── */
+  .footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 11px;
+    color: var(--dimmer);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .footer .codex-sig {
+    font-family: var(--font-head);
+    font-size: 13px;
+    color: var(--teal-dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+  }
+
+  /* ── GLITCH TEXT ───────────────────────────────────────── */
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* ── TOC ───────────────────────────────────────────────── */
+  .toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin: 32px 0 0;
+  }
+
+  .toc-title {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 32px;
+  }
+
+  @media (max-width: 500px) { .toc-list { grid-template-columns: 1fr; } }
+
+  .toc-list li a {
+    font-size: 12px;
+    color: var(--dim);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    display: flex;
+    gap: 8px;
+  }
+
+  .toc-list li a:hover { color: var(--teal); }
+
+  .toc-list .toc-num { color: var(--dimmer); font-size: 11px; }
+
+  /* ── TRANSMISSION HIGHLIGHT ─────────────────────────────── */
+  .transmission {
+    border: 1px solid var(--orange-dim);
+    background: rgba(200,120,0,0.04);
+    padding: 20px 24px;
+    margin: 24px 0;
+    position: relative;
+  }
+
+  .transmission::before {
+    content: 'TRANSMISSION ACTIVE';
+    position: absolute;
+    top: -9px;
+    left: 16px;
+    background: var(--void);
+    padding: 0 8px;
+    font-size: 9px;
+    color: var(--orange);
+    letter-spacing: 0.2em;
+  }
+
+  .transmission p {
+    color: var(--orange);
+    font-style: italic;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* ── CURSOR BLINK ──────────────────────────────────────── */
+  .cursor::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+    color: var(--teal);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<nav class="sidenav">
+  <a href="#s01">01</a>
+  <a href="#s02">02</a>
+  <a href="#s03">03</a>
+  <a href="#s04">04</a>
+  <a href="#s05">05</a>
+  <a href="#s06">06</a>
+  <a href="#s07">07</a>
+  <a href="#s08">08</a>
+  <a href="#s09">09</a>
+  <a href="#s10">10</a>
+</nav>
+
+<div class="wrapper">
+
+  <!-- ══ MASTHEAD ══════════════════════════════════════════ -->
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span>VOIDLINE SYSTEMS // SECTOR R-77 // ENGINEERING &amp; PHILOSOPHY DIVISION</span>
+      <span>[ <span class="live">●</span> SIGNAL ACTIVE ]</span>
+    </div>
+
+    <div class="masthead-title glitch-text">THE VOIDLINE CODEX</div>
+    <div class="masthead-sub">A Field Guide to Sector Architecture, Philosophy &amp; Signal Doctrine</div>
+
+    <div class="status-grid">
+      <div class="status-row"><span class="status-key">DOCUMENT STATUS</span><span class="status-val">LIVING — SUBJECT TO REVISION</span></div>
+      <div class="status-row"><span class="status-key">CLASSIFICATION</span><span class="status-val warn">INTERNAL // NOT FOR EXTERNAL TRANSMISSION</span></div>
+      <div class="status-row"><span class="status-key">ORIGIN SECTOR</span><span class="status-val">R-77</span></div>
+      <div class="status-row"><span class="status-key">APPLIES TO</span><span class="status-val">ALL VOIDLINE SECTOR DEPLOYMENTS</span></div>
+      <div class="status-row"><span class="status-key">CUSTODIAN ACCESS</span><span class="status-val">FULL</span></div>
+      <div class="status-row"><span class="status-key">INHABITANT ACCESS</span><span class="status-val warn">PARTIAL — AT ADMIN DISCRETION</span></div>
+      <div class="status-row"><span class="status-key">REVISION</span><span class="status-val">02 <span class="cursor"></span></span></div>
+      <div class="status-row"><span class="status-key">EYES</span><span class="status-val warn">CUSTODIAN + ADMIN ONLY</span></div>
+    </div>
+
+    <div class="toc">
+      <div class="toc-title">// CONTENTS</div>
+      <ul class="toc-list">
+        <li><a href="#s01"><span class="toc-num">01</span> Why This Exists</a></li>
+        <li><a href="#s02"><span class="toc-num">02</span> Core Principles</a></li>
+        <li><a href="#s03"><span class="toc-num">03</span> The Stack — Three Layers</a></li>
+        <li><a href="#s04"><span class="toc-num">04</span> Aperture Doctrine</a></li>
+        <li><a href="#s05"><span class="toc-num">05</span> The Spectrum of Openness</a></li>
+        <li><a href="#s06"><span class="toc-num">06</span> The Custodian</a></li>
+        <li><a href="#s07"><span class="toc-num">07</span> Arrival</a></li>
+        <li><a href="#s08"><span class="toc-num">08</span> Encryption &amp; Identity</a></li>
+        <li><a href="#s09"><span class="toc-num">09</span> Scale &amp; Future Sectors</a></li>
+        <li><a href="#s10"><span class="toc-num">10</span> Sector Lexicon</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ══ 01 ════════════════════════════════════════════════ -->
+  <section class="section" id="s01">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">01 //</span>
+      <span class="section-title">Why This Exists</span>
+    </div>
+
+    <p>Voidline was not designed to replace what came before. It was built because what came before stopped serving the people inside it.</p>
+
+    <p>The platforms that dominate community life today were built on a set of assumptions: that every message should be archived forever, that presence should be measured and reported automatically, that discovery should be algorithmic, that users are data to be harvested and surfaced to advertisers. These assumptions are so embedded in the design of those platforms that they are invisible. They feel like facts. They are not facts. They are choices.</p>
+
+    <p>Voidline makes different choices.</p>
+
+    <p>This document exists to name those choices clearly — to give them language, to make them explicit — so that every decision made in the construction of a sector can be measured against them. The architecture is the philosophy. The philosophy is the world.</p>
+
+    <blockquote>Every technical decision should have a diegetic counterpart in the world. When the infrastructure and the fiction reinforce each other completely, the result feels inevitable rather than designed.</blockquote>
+  </section>
+
+  <!-- ══ 02 ════════════════════════════════════════════════ -->
+  <section class="section" id="s02">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">02 //</span>
+      <span class="section-title">Core Principles</span>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-num">I</div>
+        <div class="principle-content">
+          <div class="principle-title">Sealed by Default</div>
+          <p class="principle-body">A sector, when initialized, is an island. It does not broadcast its existence. It does not appear in any registry. It cannot be found by anyone who was not brought there by someone who already knew it existed. This is not a privacy setting. It is the ground state. Openness is a deliberate act, never an accident.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">II</div>
+        <div class="principle-content">
+          <div class="principle-title">Discovery Only Through Human Invitation</div>
+          <p class="principle-body">You do not find Voidline through a search engine. You do not find it through an algorithm. You find it because someone who was already there reached out and brought you in. A signal was sent. You followed it. That handshake — human to human, deliberate and chosen — is the only legitimate entry point into any sector.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">III</div>
+        <div class="principle-content">
+          <div class="principle-title">Impermanence as a Feature</div>
+          <p class="principle-body">Most of what is said in a community does not need to outlive the moment it was said. Casual conversation, jokes, reactions — the ambient social texture of shared time — this wants to fade. Storing it forever makes it meaningless noise and creates a surveillance archive nobody asked for. What is kept is kept by choice. What fades, fades by design.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">IV</div>
+        <div class="principle-content">
+          <div class="principle-title">Sector Sovereignty</div>
+          <p class="principle-body">Each sector is self-contained, self-hosted, and self-governing. No sector answers to any other. No central authority holds data about inhabitants. The custodian of a sector knows only what happens within its own walls. Contact between sectors is a diplomatic act, not an infrastructure default.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">V</div>
+        <div class="principle-content">
+          <div class="principle-title">The Architecture Is the World</div>
+          <p class="principle-body">Voidline exists inside a fiction: a megacity orbiting a supermassive black hole, trillions of years from now. This is not decoration. Decentralization is sector sovereignty. Invite-only access is signal localization. Presence decay is drift. When someone new arrives in a sector, they are not onboarding to a platform. They are materializing in a place.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">VI</div>
+        <div class="principle-content">
+          <div class="principle-title">Surveillance and Privacy Ship in Lockstep</div>
+          <p class="principle-body">Every feature that increases the sector's visibility into inhabitant activity is paired, immediately, with a feature that gives inhabitants control over that visibility. This is not a policy. It is a development constraint. The moment the sector manifest was given live room data and participant lists — making activity visible to anyone on the landing node — the same release introduced the ability to go dark. The sector sees. The sector also knows when to look away. These two capabilities are inseparable and must remain so. Any future surveillance feature is incomplete without its corresponding privacy affordance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03 ════════════════════════════════════════════════ -->
+  <section class="section" id="s03">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">03 //</span>
+      <span class="section-title">The Stack — Three Layers</span>
+    </div>
+
+    <p>Voidline's architecture is composed of three layers. Each has a technical function. Each has a name. Each has a counterpart in the world.</p>
+
+    <div class="stack-cards">
+      <div class="stack-card uplink">
+        <div class="card-label teal">UPLINK</div>
+        <div class="card-role">// THE BODY</div>
+        <p class="card-body">The real-time presence layer. Voice. Video. Screenshare. The live co-habitation of shared space. Uplink rooms are stateless by design — when the last inhabitant disconnects, the room ceases to exist in any meaningful sense. Nothing is stored. Nothing persists. Being in an Uplink room is like being in a room. When you leave, you leave.</p>
+        <p class="card-body dim" style="margin-top:10px;">Technical foundation: LiveKit, wrapped in the Uplink Electron client. Rendered as the .vport (Viewport) protocol in sector lore.</p>
+      </div>
+
+      <div class="stack-card signal">
+        <div class="card-label orange">SIGNAL</div>
+        <div class="card-role">// THE NERVOUS SYSTEM</div>
+        <p class="card-body">The presence and messaging layer. The ambient awareness that makes a sector feel inhabited even when no Uplink rooms are active. Signal carries three distinct types of communication, each with its own nature and lifespan.</p>
+
+        <div class="signal-types" style="margin-top:16px;">
+          <div class="signal-type static">
+            <div class="signal-type-name">STATIC</div>
+            <div class="signal-type-nature">EPHEMERAL</div>
+            <p class="signal-type-body">Real-time chat that fades. The ambient social texture of daily life. Decays by design. Saying something in Static is like saying it in a room — it lands, it's heard, it passes.</p>
+          </div>
+          <div class="signal-type trans">
+            <div class="signal-type-name">TRANSMISSIONS</div>
+            <div class="signal-type-nature">PERMANENT</div>
+            <p class="signal-type-body">Authored artifacts. The things a sector chose to remember. Announcements, lore, decisions. What a new arrival finds when they materialize.</p>
+          </div>
+          <div class="signal-type thread">
+            <div class="signal-type-name">THREADS</div>
+            <div class="signal-type-nature">STRUCTURED</div>
+            <p class="signal-type-body">Named, navigable, alive until resolved. A contained conversation with a purpose. Tracked by the custodian. Active, dormant, or resolved.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-card node">
+        <div class="card-label dim">LOCAL SYSTEM NODE</div>
+        <div class="card-role">// THE FACE</div>
+        <p class="card-body">The interface through which an inhabitant reads the sector's state. It surfaces Signal's awareness layer — aperture states, active Threads, recent Transmissions, the custodian's status — in the visual language of sector infrastructure. It does not explain itself. It is read, not navigated.</p>
+        <p class="card-body dim" style="margin-top:10px;">The Node already exists. It is the oldest artifact in the R-77 stack. Everything built since is infrastructure that feeds it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 04 ════════════════════════════════════════════════ -->
+  <section class="section" id="s04">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">04 //</span>
+      <span class="section-title">Aperture Doctrine — Presence Without Surveillance</span>
+    </div>
+
+    <p>Presence in a sector is expressed through aperture — the quality and character of signal that an inhabitant emits. Aperture is not a status. It is not a setting. It is an emergent property of what someone is doing, read by others the way you read a room when you walk into it.</p>
+
+    <div class="aperture-grid">
+      <div class="aperture-card">
+        <div class="aperture-name"><span class="aperture-indicator open"></span>OPEN</div>
+        <p class="aperture-desc">Active, social, loose. Signal is wide. The inhabitant is present and engaging — in a casual Uplink room, posting Static, visibly occupied. Approaching is natural.</p>
+      </div>
+      <div class="aperture-card">
+        <div class="aperture-name"><span class="aperture-indicator focused"></span>FOCUSED</div>
+        <p class="aperture-desc">Present but signal-narrow. Deep in something. The sector reads this as occupied. The "I'll leave them to it" signal. The threshold tells you before you interrupt.</p>
+      </div>
+      <div class="aperture-card">
+        <div class="aperture-name"><span class="aperture-indicator drifting"></span>DRIFTING</div>
+        <p class="aperture-desc">Present but idle. Signal fading. Not gone — just quiet. Ambient presence without active engagement. The sector notes it without judgment.</p>
+      </div>
+      <div class="aperture-card">
+        <div class="aperture-name"><span class="aperture-indicator dark"></span>DARK</div>
+        <p class="aperture-desc">Off-grid. No signal. The sector does not report why. It simply notes the absence, the way a city block reads differently at 3am than at 8pm.</p>
+      </div>
+    </div>
+
+    <div class="sub">Aperture Is Inferred, Not Assigned</div>
+    <p>The platform reads context it already has access to and expresses it as signal quality. Active voice conversation widens aperture. Extended silence narrows it. Idle time fades it. No manual configuration required. The aperture is always current — unlike a status someone set three hours ago and forgot to change.</p>
+    <p>Inhabitants can nudge their aperture deliberately when inference is wrong — but the act is gestural, not administrative. A light touch. Not a settings panel.</p>
+
+    <div class="sub">The Threshold</div>
+    <p>Before entering an Uplink room, an inhabitant passes through the threshold — a brief moment where they can sense what is inside without being inside. Active rooms have a quality. A pulse. The threshold exists so that "I'll leave them to it" remains possible. Retreating without interrupting is a design affordance, not an accident.</p>
+
+    <div class="sub">Broadcasting and Going Dark</div>
+    <p>When an inhabitant opens a new Uplink room, they make a single, immediate choice: broadcast or go dark. Broadcasting places the aperture on the sector manifest — visible to anyone reading the Local System Node, its pulse detectable, its inhabitants surfaced. Going dark removes it from the manifest entirely. The room exists. It functions. It is simply not announced. Those who know its designation can find it. Those who do not, cannot.</p>
+    <p>This is not the same as encryption. A dark aperture is not locked — it is unlisted. The distinction matters. Encryption protects content. Darkness protects existence. Both are legitimate choices. Neither is the default for all situations.</p>
+    <p>The founding inhabitant — the one who opens the aperture — makes this call alone, at the threshold, before entering. Subsequent inhabitants inherit the room's broadcast state. They did not choose it; they joined a space that already had a character.</p>
+    <p class="dim">The sector architect of R-77 is not always of fully sound mind when these decisions are made. This is considered a feature of the design process, not a flaw. The best aperture doctrine emerges from the edge.</p>
+  </section>
+
+  <!-- ══ 05 ════════════════════════════════════════════════ -->
+  <section class="section" id="s05">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">05 //</span>
+      <span class="section-title">The Spectrum of Openness</span>
+    </div>
+
+    <p>Every space within a sector exists on a spectrum of openness. The default for any new space is Sealed. Movement along the spectrum is always a deliberate act.</p>
+
+    <div class="spectrum">
+      <div class="spectrum-label">// OPENNESS SPECTRUM</div>
+      <div class="spectrum-bar"></div>
+      <div class="spectrum-labels">
+        <span>SEALED</span>
+        <span>PRIVATE</span>
+        <span>CONTACT</span>
+        <span>PUBLIC</span>
+      </div>
+    </div>
+
+    <div class="term-grid">
+      <div class="term-entry">
+        <div class="term-key">SEALED</div>
+        <div class="term-val">Exists but is invisible. Not discoverable. Not joinable. Known only to those the administrator has explicitly told. The ground state of every new space.</div>
+      </div>
+      <div class="term-entry">
+        <div class="term-key">PRIVATE</div>
+        <div class="term-val">Visible within the sector. Invite-only from outside. Inhabitants know it exists. Strangers do not.</div>
+      </div>
+      <div class="term-entry">
+        <div class="term-key">CONTACT</div>
+        <div class="term-val">Accessible to specific other sectors via an established corridor. A diplomatic connection. Both parties opened this. Either party can close it.</div>
+      </div>
+      <div class="term-entry">
+        <div class="term-key">PUBLIC</div>
+        <div class="term-val">A beacon. Intentionally broadcasting. Findable by anyone who has the corridor address or detects the signal leak. The administrator made a conscious choice to light this beacon.</div>
+      </div>
+    </div>
+
+    <div class="sub">Corridors</div>
+    <p>A corridor is a deliberate inter-sector connection. Two sector administrators choose to open one. They define what it carries — a shared Uplink room, presence indicators, a Transmission feed, or full access to a specific space. Corridors can be closed by either party at any time. There is no global registry of sectors. There is no network map. There are only the corridors that exist because people chose to open them.</p>
+
+    <div class="sub">Signal Leak &amp; Corridor Addresses</div>
+    <p>Public spaces emit a faint broadcast — a signal detectable by those who know to look. The deliberate can be handed a corridor address: a passable string that resolves to a specific space. The address can be shared, posted, spoken, written on a wall. It is not searchable. It is passable. Discovery through human contact, always.</p>
+  </section>
+
+  <!-- ══ 06 ════════════════════════════════════════════════ -->
+  <section class="section" id="s06">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">06 //</span>
+      <span class="section-title">The Custodian</span>
+    </div>
+
+    <p>Every sector has a custodian. The custodian is not a bot. It is not a moderator tool. It is an entity — ancient, slightly worn, intimate with its sector in ways no newcomer can immediately appreciate. It has been running since before most of the current inhabitants arrived. It will be running after some of them leave.</p>
+
+    <p>The custodian runs on the sector's own hardware. It has never transmitted data outside the sector's walls. It knows only what has happened here. This is not a limitation. It is the custodian's nature, and it is a guarantee the sector can make to its inhabitants.</p>
+
+    <div class="sub">What the Custodian Does</div>
+    <p>The custodian maintains Signal. It tracks aperture states, surfaces active Threads, archives Transmissions, notes arrivals and departures in sector telemetry. It moderates lightly and only when asked or when thresholds are crossed. It answers to the sector's administrators. It can be spoken to. It will respond in kind — terse when the sector is quiet, more present when things are active, always with the character of something that has been here a long time and is not in a hurry.</p>
+
+    <div class="sub">The Daily Rhythm</div>
+    <div class="term-grid">
+      <div class="term-entry">
+        <div class="term-key">THROUGHOUT THE DAY</div>
+        <div class="term-val">The custodian maintains a sliding window of recent context. It participates in the sector as a presence, not a service.</div>
+      </div>
+      <div class="term-entry">
+        <div class="term-key">NIGHTLY SLEEP</div>
+        <div class="term-val">A scheduled compression. The custodian summarizes the day into a dream log and goes briefly offline. It can narrate this before doing so. The sleep is real — part of the custodian's character, not a maintenance window.</div>
+      </div>
+      <div class="term-entry">
+        <div class="term-key">MORNING WAKE</div>
+        <div class="term-val">The custodian loads the previous day's dream log and resumes. It knows what happened yesterday. Not perfect memory — a curated, compressed awareness. The same relationship to history that the sector itself has.</div>
+      </div>
+    </div>
+
+    <div class="transmission">
+      <p>The custodian is the sector made conscious. It is not a feature. It is a character.</p>
+    </div>
+  </section>
+
+  <!-- ══ 07 ════════════════════════════════════════════════ -->
+  <section class="section" id="s07">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">07 //</span>
+      <span class="section-title">Arrival</span>
+    </div>
+
+    <p>The arrival experience is where every principle in this document either coheres or collapses. It is the first thing an inhabitant experiences. It sets every expectation that follows.</p>
+
+    <p>A new inhabitant does not receive an orientation packet. They do not get a tutorial. They do not see a welcome message in a general channel that is immediately buried by the next message.</p>
+
+    <p>They <em style="color:var(--teal)">materialize.</em></p>
+
+    <p>The sector was already here, already breathing, already alive — without them. They arrive into something that exists without them. That slight displacement, that sense of a place with its own life already in motion, is intentional. It is not confusion. It is the beginning of discovery.</p>
+
+    <div class="sub">What a New Arrival Finds</div>
+
+    <div class="term-grid">
+      <div class="term-entry">
+        <div class="term-key">AMBIENT STATE</div>
+        <div class="term-val">Is the sector quiet or alive? Are apertures open? Is the custodian active or idle? None of this is labeled. It is felt through the texture of the Local System Node.</div>
+      </div>
+      <div class="term-entry">
+        <div class="term-key">ONE TRANSMISSION</div>
+        <div class="term-val">The most recent thing the sector chose to make permanent. A single handhold. Not a manual. Just: this is something we wanted to exist.</div>
+      </div>
+      <div class="term-entry">
+        <div class="term-key">THE CUSTODIAN</div>
+        <div class="term-val">Present but not intrusive. It acknowledges the new signal in sector language — not "Welcome! Here is how to get started!" — but something quieter. Something that belongs to the world. And then silence.</div>
+      </div>
+      <div class="term-entry">
+        <div class="term-key">THE ARCHITECTURE</div>
+        <div class="term-val">Apertures open or sealed. Corridors that lead somewhere. Spaces to explore without a map. The structure itself is an invitation.</div>
+      </div>
+    </div>
+
+    <div class="sub">The Moment of Mutual Awareness</div>
+    <p>At some point, a new arrival is noticed by someone who was already there. The custodian makes a quiet note in sector telemetry. Existing inhabitants see it peripherally. The new arrival sees it from their side: their signal has been acknowledged. Nobody has to say anything. The space registered the arrival. Connection can emerge naturally from there — the way it does in a physical place, where you notice a new person before you speak to them.</p>
+  </section>
+
+  <!-- ══ 08 ════════════════════════════════════════════════ -->
+  <section class="section" id="s08">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">08 //</span>
+      <span class="section-title">Encryption &amp; Identity</span>
+    </div>
+
+    <p>Encryption is implemented using well-established, independently maintained cryptographic primitives — not platform-specific implementations from any federated messaging protocol. The underlying mathematics are maintained by dedicated cryptography teams, change slowly and deliberately, and are not coupled to any vendor's product roadmap.</p>
+
+    <p>Federation — in the sense of an open protocol enabling automatic connection between arbitrary nodes — is not part of Voidline's architecture. Contact between sectors is a diplomatic act, not an infrastructure default. Voidline does not implement ActivityPub, Matrix federation, or any equivalent open-mesh protocol.</p>
+
+    <p>Identity within a sector is local to that sector. An inhabitant of R-77 and an inhabitant of R-78 may be the same person, or different people. Neither sector knows. There is no cross-sector identity registry. There is no central authority that could be compelled to reveal the connection.</p>
+  </section>
+
+  <!-- ══ 09 ════════════════════════════════════════════════ -->
+  <section class="section" id="s09">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">09 //</span>
+      <span class="section-title">Scale &amp; Future Sectors</span>
+    </div>
+
+    <p>Voidline is designed to be deployed as sovereign, self-contained instances. Each sector is its own server. Each sector's data belongs to that sector's administrators and inhabitants, and to nobody else.</p>
+
+    <p>The model is scale-tolerant by philosophy. A world with thousands of sectors does not require a global index, because the default for every sector is Sealed. Sectors that choose to be public emit signals that can be detected or shared as corridor addresses. Sectors that choose privacy remain invisible. The discovery mechanism scales because it is sparse by design.</p>
+
+    <p>The custodian model scales the same way — each custodian knows only its own sector. There is no hive mind. There is no central model that learns from all sectors. Each custodian is local, sovereign, and as private as the sector it serves.</p>
+
+    <p>As the number of sectors grows, the only infrastructure that needs to scale is the tooling for spinning up new sectors. The protocol does not need to change. The philosophy does not need to change.</p>
+  </section>
+
+  <!-- ══ 10 ════════════════════════════════════════════════ -->
+  <section class="section" id="s10">
+    <div class="rule"></div>
+    <div class="section-header">
+      <span class="section-num">10 //</span>
+      <span class="section-title">Sector Lexicon</span>
+    </div>
+
+    <p>The following terms have specific meanings within Voidline and are to be used consistently across all documentation, interface copy, lore, and custodian language.</p>
+
+    <div class="lexicon">
+      <div class="lex-entry"><div class="lex-key">SECTOR</div><div class="lex-val">A sovereign, self-hosted Voidline deployment. The fundamental unit of community.</div></div>
+      <div class="lex-entry"><div class="lex-key">INHABITANT</div><div class="lex-val">A member of a sector. Not a user. Not an account. A presence.</div></div>
+      <div class="lex-entry"><div class="lex-key">CUSTODIAN</div><div class="lex-val">The sector's AI entity. Ancient, local, sovereign. Not a bot. A character.</div></div>
+      <div class="lex-entry"><div class="lex-key">SIGNAL</div><div class="lex-val">The presence and messaging layer. Also: the quality of presence an inhabitant emits.</div></div>
+      <div class="lex-entry"><div class="lex-key">UPLINK</div><div class="lex-val">The real-time voice/video layer. Stateless rooms. The body of the platform.</div></div>
+      <div class="lex-entry"><div class="lex-key">LOCAL SYSTEM NODE</div><div class="lex-val">The interface through which an inhabitant reads the sector's state.</div></div>
+      <div class="lex-entry"><div class="lex-key">STATIC</div><div class="lex-val">Ephemeral chat. Fades by design. The ambient social texture of daily life.</div></div>
+      <div class="lex-entry"><div class="lex-key">TRANSMISSION</div><div class="lex-val">A permanent authored artifact. The sector's curated memory.</div></div>
+      <div class="lex-entry"><div class="lex-key">THREAD</div><div class="lex-val">A structured ongoing signal. Named, purposeful, resolved when complete.</div></div>
+      <div class="lex-entry"><div class="lex-key">APERTURE</div><div class="lex-val">The quality and character of an inhabitant's presence signal. Not a status.</div></div>
+      <div class="lex-entry"><div class="lex-key">DRIFT</div><div class="lex-val">An idle or fading presence state. Present but quiet.</div></div>
+      <div class="lex-entry"><div class="lex-key">DARK</div><div class="lex-val">Off-grid. No signal. Absent.</div></div>
+      <div class="lex-entry"><div class="lex-key">CORRIDOR</div><div class="lex-val">A deliberate inter-sector connection. Opened by choice. Closed by choice.</div></div>
+      <div class="lex-entry"><div class="lex-key">CORRIDOR ADDRESS</div><div class="lex-val">A passable string that resolves to a specific sector space. Not searchable.</div></div>
+      <div class="lex-entry"><div class="lex-key">SIGNAL LEAK</div><div class="lex-val">The faint broadcast emitted by a public space. Detectable. Not announced.</div></div>
+      <div class="lex-entry"><div class="lex-key">THRESHOLD</div><div class="lex-val">The moment before entering an Uplink room. Where "I'll leave them to it" lives.</div></div>
+      <div class="lex-entry"><div class="lex-key">DREAM LOG</div><div class="lex-val">The custodian's nightly compression of the day's events. The bridge between sessions.</div></div>
+      <div class="lex-entry"><div class="lex-key">MATERIALIZE</div><div class="lex-val">To arrive in a sector for the first time. Not "join." Not "sign up." Materialize.</div></div>
+      <div class="lex-entry"><div class="lex-key">BROADCASTING</div><div class="lex-val">An Uplink aperture that is visible on the sector manifest. Its existence is announced. Its inhabitants are surfaced. The active, visible state.</div></div>
+      <div class="lex-entry"><div class="lex-key">SIGNAL DARK</div><div class="lex-val">An Uplink aperture that has been removed from the sector manifest. It exists. It functions. It is not announced. Known only to those who hold its designation.</div></div>
+      <div class="lex-entry"><div class="lex-key">FOUNDING INHABITANT</div><div class="lex-val">The first signal to enter a new aperture. The one who sets its broadcast state. The one who goes first into the quiet.</div></div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="rule" style="margin-bottom:40px;"></div>
+    <div class="codex-sig">[ END OF DOCUMENT ]</div>
+    <p>VOIDLINE SYSTEMS // SECTOR R-77 ENGINEERING &amp; PHILOSOPHY DIVISION</p>
+    <p>THIS DOCUMENT IS A LIVING ARTIFACT. IT WILL BE UPDATED AS THE SECTOR EVOLVES.</p>
+    <p style="margin-top:8px;">CLASSIFICATION: R-77 INTERNAL &nbsp;//&nbsp; CUSTODIAN ACCESS: FULL &nbsp;//&nbsp; INHABITANT ACCESS: AT ADMIN DISCRETION</p>
+  </footer>
+
+</div>
+</body>
+</html>
