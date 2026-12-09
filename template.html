@@ -905,6 +905,47 @@
   .section ul, .section ol { margin: 16px 0 16px 24px; }
   .section li { margin-bottom: 8px; }
 
+  /* ── REVISION RECORD ─────────────────────────────────────
+     Generated from the annotated rev-NN git tags, so it cannot drift
+     from the history it describes. Deliberately NOT a numbered section
+     and deliberately absent from the contents and the sidenav: the
+     document has ten sections and § numbers are cited across the uplink
+     repo, so nothing here may read as an eleventh. */
+  .revrec { margin-top: 96px; }
+
+  .revrec-title {
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--orange);
+    margin-bottom: 24px;
+  }
+
+  .rev-entry {
+    display: grid;
+    grid-template-columns: 40px 100px 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    align-items: baseline;
+  }
+  .rev-entry:last-child { border-bottom: none; }
+
+  .rev-num {
+    font-family: var(--font-head);
+    color: var(--teal);
+    letter-spacing: 0.1em;
+  }
+  .rev-date { color: var(--dim); letter-spacing: 0.08em; }
+  .rev-note { color: var(--white); line-height: 1.7; }
+
+  @media (max-width: 600px) {
+    .rev-entry { grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 14px 0; }
+    .rev-date { grid-column: 2; }
+    .rev-note { grid-column: 2; }
+  }
+
 </style>
 </head>
 <body>
@@ -931,6 +972,8 @@
   </header>
 
 <!--SECTIONS-->
+
+<!--REVISIONS-->
 
   <!-- ══ FOOTER ══════════════════════════════════════════════ -->
   <footer class="footer">

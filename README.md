@@ -66,17 +66,41 @@ way.
 # 1. Edit the source, including the REVISION row in the front-matter table
 $EDITOR VOIDLINE_CODEX.md
 
-# 2. Rebuild — this also runs the integrity checks
+# 2. Tag the revision BEFORE building. The tag's message is the sentence the
+#    page publishes in its revision record, so write it for a reader.
+git tag -a rev-NN -m "One sentence: what this revision changed, and why it matters."
+
+# 3. Rebuild — this also runs the integrity checks
 npm run build
 
-# 3. Commit source and render together, then tag the revision
+# 4. Commit source and render together, then move the tag onto that commit
+#    (same message; it was resting on the previous commit until now)
 git add VOIDLINE_CODEX.md index.html
 git commit -m "rev NN — what changed"
-git tag -a rev-NN -m "Revision NN"
-git push && git push --tags
+git tag -fa rev-NN -m "One sentence: what this revision changed, and why it matters."
+
+# 5. Push the commit and the tag together
+git push --atomic origin main rev-NN
 ```
 
 Pushing to `main` rebuilds and deploys via GitHub Pages.
+
+Why this order:
+
+- **The tag comes first** because the build reads the revision record from the
+  annotated `rev-*` tags and refuses to run while the newest tag disagrees with
+  the `REVISION` row. Bump the row without the tag and step 3 fails.
+- **The message is published.** It is the revision record's text for that
+  revision, word for word, so it is a sentence about the doctrine, not
+  `Revision NN`. The build refuses an empty message and a lightweight tag (no
+  `-a`), but it cannot tell a placeholder from a real sentence. Look at the
+  existing ones with `git tag -n1 'rev-*'`.
+- **The date is the tag's**, so do steps 2–4 in one sitting. Re-tagging on a
+  later day changes the date the page prints; rebuild and commit if it does,
+  or CI's stale-render check fails.
+- **One atomic push**, because CI checks out the tags to build. If the commit
+  arrives before its tag, that run fails on the same mismatch as step 3. A
+  plain `git push --tags` sends every local tag, not just this one.
 
 ---
 
@@ -112,6 +136,12 @@ npm run check      # validates without writing
 | `template.html` | All styling. The original stylesheet, copied verbatim, plus a clearly delimited additions block. |
 | `build.mjs` | The mapping between them, and nothing else. |
 | `index.html` | Generated. **Never hand-edited.** |
+| the `rev-*` tags | The revision record at the foot of the page: number, tag date and tag message. |
+
+The revision record is why the build needs git and a full clone: CI checks out
+with `fetch-depth: 0`, and a local clone needs its tags (`git fetch --tags`).
+It is deliberately not a numbered section and appears in neither the contents
+nor the side nav, because the section numbers are cited elsewhere.
 
 `build.mjs` classifies blocks by **structure**, not by section number, so
 content can move between sections without breaking its rendering — a run of
@@ -121,7 +151,9 @@ spectrum) and key on section *title*.
 
 The build fails rather than publishing a broken document if a Contents entry
 points at a section that does not exist, if the counts disagree, or if a lexicon
-row is malformed. That last check exists because revision 05 shipped a `VOID`
+row is malformed; and since the revision record, if it cannot read the tags, if
+a tag is lightweight or has no message, or if the newest tag is not the
+`REVISION` row. The lexicon check exists because revision 05 shipped a `VOID`
 row missing its closing pipe, and a silent fallback to a plain table is exactly
 how that survived unnoticed until the build was written.
 

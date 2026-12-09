@@ -25,7 +25,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # fetch-depth: 0 is REQUIRED, not an optimisation choice. The revision
+      # record is generated from the annotated rev-NN tags, and a shallow
+      # clone has none — the build fails rather than publishing a page with
+      # its own history silently missing.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:

@@ -905,6 +905,47 @@
   .section ul, .section ol { margin: 16px 0 16px 24px; }
   .section li { margin-bottom: 8px; }
 
+  /* ── REVISION RECORD ─────────────────────────────────────
+     Generated from the annotated rev-NN git tags, so it cannot drift
+     from the history it describes. Deliberately NOT a numbered section
+     and deliberately absent from the contents and the sidenav: the
+     document has ten sections and § numbers are cited across the uplink
+     repo, so nothing here may read as an eleventh. */
+  .revrec { margin-top: 96px; }
+
+  .revrec-title {
+    font-family: var(--font-head);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--orange);
+    margin-bottom: 24px;
+  }
+
+  .rev-entry {
+    display: grid;
+    grid-template-columns: 40px 100px 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    align-items: baseline;
+  }
+  .rev-entry:last-child { border-bottom: none; }
+
+  .rev-num {
+    font-family: var(--font-head);
+    color: var(--teal);
+    letter-spacing: 0.1em;
+  }
+  .rev-date { color: var(--dim); letter-spacing: 0.08em; }
+  .rev-note { color: var(--white); line-height: 1.7; }
+
+  @media (max-width: 600px) {
+    .rev-entry { grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 14px 0; }
+    .rev-date { grid-column: 2; }
+    .rev-note { grid-column: 2; }
+  }
+
 </style>
 </head>
 <body>
@@ -1371,6 +1412,41 @@
     </div>
     <p>Each tier contains those below it: an Architect can do what an Admin can, an Admin what a Warden can, a Warden what an inhabitant can. Trust accumulates upward; it is never assumed laterally. And every grade of it is local — a role is a fact about a presence <em>within these walls</em>, carried by a fingerprint the sector chose to elevate, meaningful nowhere else until another sector says so.</p>
   </section>
+
+  <div class="revrec">
+    <div class="rule"></div>
+    <div class="revrec-title">// REVISION RECORD</div>
+      <div class="rev-entry">
+        <div class="rev-num">06</div>
+        <div class="rev-date">2026-07-29</div>
+        <div class="rev-note">What aperture replaces. Typing indicators and read receipts refused by name, so their absence reads as doctrine rather than omission.</div>
+      </div>
+      <div class="rev-entry">
+        <div class="rev-num">05</div>
+        <div class="rev-date">2026-06-04</div>
+        <div class="rev-note">Threads became Arcs. A private word between two signals was named the narrowest Arc there is, rather than a separate kind of thing.</div>
+      </div>
+      <div class="rev-entry">
+        <div class="rev-num">04</div>
+        <div class="rev-date">2026-06-03</div>
+        <div class="rev-note">Identity rewritten. Not an account but a key the inhabitant holds, and a fingerprint the sector keeps. Registration modes, corridor access, and the grades of trust.</div>
+      </div>
+      <div class="rev-entry">
+        <div class="rev-num">03</div>
+        <div class="rev-date">2026-05-25</div>
+        <div class="rev-note">Static became NULL. Impermanence made structural rather than scheduled: a message outside the window is not erased but absent.</div>
+      </div>
+      <div class="rev-entry">
+        <div class="rev-num">02</div>
+        <div class="rev-date">2026-04-02</div>
+        <div class="rev-note">Principle VI: surveillance and privacy ship in lockstep. The founding inhabitant's choice at the threshold — broadcast, or go dark.</div>
+      </div>
+      <div class="rev-entry">
+        <div class="rev-num">01</div>
+        <div class="rev-date">2026-03-26</div>
+        <div class="rev-note">The ten sections established — the choices Voidline makes differently, named so they can be measured against.</div>
+      </div>
+  </div>
 
   <!-- ══ FOOTER ══════════════════════════════════════════════ -->
   <footer class="footer">

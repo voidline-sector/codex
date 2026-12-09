@@ -24,6 +24,7 @@
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import MarkdownIt from 'markdown-it';
 
 const SRC = 'VOIDLINE_CODEX.md';
@@ -436,6 +437,63 @@ function renderSection(sec) {
   return out.join('\n');
 }
 
+// ── REVISION RECORD ───────────────────────────────────────────────────────
+// Read from the annotated rev-NN tags rather than written by hand, so the
+// published record cannot drift from the history it describes. The tag
+// ANNOTATION is the published sentence; the commit body stays free to be as
+// long as it needs to be.
+//
+// This makes the build depend on git. That is a deliberate trade: a hand-kept
+// list is exactly the kind of thing that silently falls behind, which is the
+// failure this whole pipeline exists to prevent. The cost is that CI must
+// check out tags — see fetch-depth in .github/workflows/deploy.yml.
+function readRevisions() {
+  let raw;
+  try {
+    raw = execFileSync('git', [
+      'for-each-ref', 'refs/tags/rev-*',
+      '--sort=-refname',
+      '--format=%(refname:short)\t%(taggerdate:short)\t%(contents:subject)',
+    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    problems.push('could not read git tags — the revision record would be silently omitted');
+    return [];
+  }
+
+  const rows = raw.trim().split('\n').filter(Boolean).map((line) => {
+    const [tag, date, ...rest] = line.split('\t');
+    return { num: tag.replace(/^rev-/, ''), date, note: rest.join('\t').trim() };
+  });
+
+  if (!rows.length) {
+    problems.push(
+      'no rev-* tags found. A shallow clone has no tags: CI needs ' +
+      'fetch-depth: 0 on actions/checkout, and locally `git fetch --tags`.'
+    );
+    return [];
+  }
+  for (const r of rows) {
+    if (!r.note) problems.push('tag rev-' + r.num + ' is unannotated — its note would publish blank');
+    if (!r.date) problems.push('tag rev-' + r.num + ' is lightweight, not annotated (no tagger date)');
+  }
+  return rows;
+}
+
+function renderRevisions(rows) {
+  if (!rows.length) return '';
+  const entries = rows.map((r) =>
+    '      <div class="rev-entry">\n' +
+    '        <div class="rev-num">' + esc(r.num) + '</div>\n' +
+    '        <div class="rev-date">' + esc(r.date) + '</div>\n' +
+    '        <div class="rev-note">' + inline(r.note) + '</div>\n' +
+    '      </div>').join('\n');
+  return '  <div class="revrec">\n' +
+    '    <div class="rule"></div>\n' +
+    '    <div class="revrec-title">// REVISION RECORD</div>\n' +
+    entries + '\n' +
+    '  </div>';
+}
+
 // ── ASSEMBLE ──────────────────────────────────────────────────────────────
 const front = parseFrontMatter();
 const contents = parseContents();
@@ -458,6 +516,18 @@ for (const s of sections) {
 }
 
 const revision = (front.find((r) => r.key === 'REVISION') || {}).val || '??';
+
+const revisions = readRevisions();
+
+// The front matter and the tags must agree about what revision this is. Bumping
+// REVISION without tagging (or tagging without bumping) leaves the document
+// claiming one thing and its own record showing another.
+if (revisions.length && revisions[0].num !== revision) {
+  problems.push(
+    'front matter says REVISION ' + revision + ' but the newest tag is rev-' +
+    revisions[0].num + '. Tag this revision, or correct the front matter.'
+  );
+}
 
 const sidenav = '<nav class="sidenav">\n' +
   sections.map((s) => '  <a href="#s' + s.num + '">' + s.num + '</a>').join('\n') +
@@ -503,13 +573,14 @@ const output = readFileSync(TPL, 'utf8')
   .replace('<!--STATUS_GRID-->', renderStatusGrid(front))
   .replace('<!--TOC-->', toc)
   .replace('<!--SECTIONS-->', sectionHtml)
+  .replace('<!--REVISIONS-->', renderRevisions(revisions))
   .replace('<!--REVISION-->', esc(revision));
 
 const count = (cls) => (output.match(new RegExp('class="' + cls + '[ "]', 'g')) || []).length;
 
 console.log('\n  THE VOIDLINE CODEX — revision ' + revision);
 console.log('  ' + sections.length + ' sections | ' + contents.length +
-  ' contents entries | all anchors resolve\n');
+  ' contents entries | all anchors resolve | ' + revisions.length + ' revisions tagged\n');
 console.log('  components emitted:');
 for (const c of ['principle', 'stack-card', 'signal-type', 'aperture-card', 'term-entry', 'lex-entry', 'spectrum']) {
   console.log('    ' + String(count(c)).padStart(3) + '  ' + c);
