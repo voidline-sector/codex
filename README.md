@@ -92,15 +92,20 @@ Why this order:
   the `REVISION` row. Bump the row without the tag and step 3 fails.
 - **The message is published.** It is the revision record's text for that
   revision, word for word, so it is a sentence about the doctrine, not
-  `Revision NN`. The build refuses an empty message and a lightweight tag (no
-  `-a`), but it cannot tell a placeholder from a real sentence. Look at the
-  existing ones with `git tag -n1 'rev-*'`.
+  `Revision NN`. The build refuses that placeholder, an empty message and a
+  lightweight tag (no `-a`). Look at the existing ones with
+  `git tag -n1 'rev-*'`.
 - **The date is the tag's**, so do steps 2–4 in one sitting. Re-tagging on a
   later day changes the date the page prints; rebuild and commit if it does,
   or CI's stale-render check fails.
 - **One atomic push**, because CI checks out the tags to build. If the commit
   arrives before its tag, that run fails on the same mismatch as step 3. A
   plain `git push --tags` sends every local tag, not just this one.
+- **Changing a pushed tag's message takes a second push**, with
+  `git push --force origin rev-NN`. Until then CI builds from the old message
+  and fails the stale-render check, even though GitHub lists a tag of that
+  name. A tag push starts no deploy, so re-run the failed one afterwards. Other
+  clones need `git fetch --tags --force`.
 
 ---
 
@@ -152,10 +157,10 @@ spectrum) and key on section *title*.
 The build fails rather than publishing a broken document if a Contents entry
 points at a section that does not exist, if the counts disagree, or if a lexicon
 row is malformed; and since the revision record, if it cannot read the tags, if
-a tag is lightweight or has no message, or if the newest tag is not the
-`REVISION` row. The lexicon check exists because revision 05 shipped a `VOID`
-row missing its closing pipe, and a silent fallback to a plain table is exactly
-how that survived unnoticed until the build was written.
+a tag is lightweight, has no message or only says `Revision NN`, or if the
+newest tag is not the `REVISION` row. The lexicon check exists because revision
+05 shipped a `VOID` row missing its closing pipe, and a silent fallback to a
+plain table is exactly how that survived unnoticed until the build was written.
 
 ---
 

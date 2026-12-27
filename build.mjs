@@ -447,6 +447,13 @@ function renderSection(sec) {
 // list is exactly the kind of thing that silently falls behind, which is the
 // failure this whole pipeline exists to prevent. The cost is that CI must
 // check out tags — see fetch-depth in .github/workflows/deploy.yml.
+//
+// A PLACEHOLDER MESSAGE FAILS THE BUILD. The tags were first pushed saying
+// only "Revision NN" and rewritten locally afterwards, so GitHub and every
+// fresh clone still held the placeholders. Rebuilding from such a clone
+// satisfies the stale-render check and publishes "Revision 06" as the note.
+const PLACEHOLDER_NOTE = /^rev(ision)?[\s-]*(\d+|NN)\.?$/i;
+
 function readRevisions() {
   let raw;
   try {
@@ -474,6 +481,13 @@ function readRevisions() {
   }
   for (const r of rows) {
     if (!r.note) problems.push('tag rev-' + r.num + ' is unannotated — its note would publish blank');
+    if (PLACEHOLDER_NOTE.test(r.note)) {
+      problems.push(
+        'tag rev-' + r.num + ' has the placeholder message "' + r.note + '", which would publish as its note. ' +
+        'If the real sentence is already on GitHub, run `git fetch --tags --force`; ' +
+        'otherwise re-tag with it and push the tag.'
+      );
+    }
     if (!r.date) problems.push('tag rev-' + r.num + ' is lightweight, not annotated (no tagger date)');
   }
   return rows;

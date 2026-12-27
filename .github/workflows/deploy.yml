@@ -47,11 +47,13 @@ jobs:
 
       # The committed index.html must be exactly what the source produces. If
       # this fails, someone edited the HTML directly or forgot to rebuild —
-      # both are the failure mode this pipeline exists to prevent.
+      # both are the failure mode this pipeline exists to prevent. The third
+      # cause is a rev-NN tag that was changed locally and never pushed: the
+      # render is right and the tags here are old, so rebuilding won't help.
       - name: Refuse to publish a stale render
         run: |
           if ! git diff --exit-code -- index.html; then
-            echo "::error::index.html does not match what VOIDLINE_CODEX.md builds. Run 'npm run build' and commit the result."
+            echo "::error::index.html does not match what the source and the rev-* tags on GitHub build. If the diff is in the revision record, a tag here differs from yours: compare 'git ls-remote --tags origin' with 'git show-ref --tags -d' and push the right one. Otherwise run 'npm run build' and commit the result."
             exit 1
           fi
 
